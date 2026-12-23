@@ -29,7 +29,6 @@ export const Chapter01: React.FC = () => {
   const chapter = CHAPTERS[0];
   const chapterStart = toTimelineSeconds(chapter.start);
   const chapterEnd = toTimelineSeconds(chapter.end);
-  const localSeconds = seconds - chapterStart;
   const localFrame = Math.max(0, frame - chapterStart * FPS);
 
   const chapterEnter = spring({
