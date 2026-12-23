@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame } from "remotion";
 import { BRAND } from "../../brand/tokens";
-import { CHAPTERS, FPS, OPENING_SCENES, toTimelineSeconds } from "./timings";
+import { CHAPTERS, FPS, OPENING_SCENES, toSourceTimelineSeconds, toTimelineSeconds } from "./timings";
 import { UploadScene } from "./Chapter01/UploadScene";
 import { ViewersCounterScene } from "./Chapter01/ViewersCounterScene";
 import { WorldScene } from "./Chapter01/WorldScene";
@@ -38,6 +38,7 @@ export const Chapter01: React.FC = () => {
   });
   const chapterExit = interpolate(seconds, [chapterEnd - 0.35, chapterEnd], [1, 0], clamp);
 
+  const sourceSeconds = toSourceTimelineSeconds(seconds);
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
 
@@ -80,12 +81,12 @@ export const Chapter01: React.FC = () => {
         }}
       />
 
-      <UploadScene opacity={sceneOpacity(OPENING_SCENES.upload)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.upload.start)} />
-      <ViewersCounterScene opacity={sceneOpacity(OPENING_SCENES.viewers)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.viewers.start)} />
-      <WorldScene opacity={sceneOpacity(OPENING_SCENES.world)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.world.start)} />
-      <BigQuestionScene opacity={sceneOpacity(OPENING_SCENES.question)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.question.start)} />
-      <RevealScene opacity={sceneOpacity(OPENING_SCENES.reveal)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.reveal.start)} />
-      <JourneyScene opacity={sceneOpacity(OPENING_SCENES.journey)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.journey.start)} />
+      <UploadScene opacity={sceneOpacity(OPENING_SCENES.upload)} localSeconds={sourceSeconds - OPENING_SCENES.upload.start)} />
+      <ViewersCounterScene opacity={sceneOpacity(OPENING_SCENES.viewers)} localSeconds={sourceSeconds - OPENING_SCENES.viewers.start)} />
+      <WorldScene opacity={sceneOpacity(OPENING_SCENES.world)} localSeconds={sourceSeconds - OPENING_SCENES.world.start)} />
+      <BigQuestionScene opacity={sceneOpacity(OPENING_SCENES.question)} localSeconds={sourceSeconds - OPENING_SCENES.question.start)} />
+      <RevealScene opacity={sceneOpacity(OPENING_SCENES.reveal)} localSeconds={sourceSeconds - OPENING_SCENES.reveal.start)} />
+      <JourneyScene opacity={sceneOpacity(OPENING_SCENES.journey)} localSeconds={sourceSeconds - OPENING_SCENES.journey.start)} />
     </div>
   );
 };
