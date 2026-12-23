@@ -26,9 +26,57 @@ export const OPENING_SCENES = {
     journey: { start: 28, end: 39 },
 } as const;
 
-export const CHAPTER_03_PHASES = [
-    { start: 112, end: 147 },
-    { start: 147, end: 241 },
-] as const;
+export const CHAPTER_02_SCENES = {
+    deviceProblem: { start: 39, end: 64 },
+    processing: { start: 64, end: 81 },
+    codec: { start: 81, end: 102 },
+    outputs: { start: 102, end: 112 },
+} as const;
+
+export const CHAPTER_03_SCENES = {
+    bottleneck: { start: 112, end: 147 },
+    distributed: { start: 147, end: 164 },
+    cdn: { start: 164, end: 193 },
+    ggc: { start: 193, end: 219 },
+    cacheDecision: { start: 219, end: 241 },
+} as const;
+
+export const CHAPTER_04_SCENES = {
+    bufferProblem: { start: 242, end: 251 },
+    segments: { start: 251, end: 263 },
+    adaptiveDecision: { start: 263, end: 273 },
+    qualitySwitch: { start: 273, end: 282 },
+} as const;
+
+export const CHAPTER_05_SCENES = {
+    restaurantQueue: { start: 282, end: 295 },
+    loadBalancerFlow: { start: 295, end: 305 },
+    distributionFactors: { start: 305, end: 314 },
+    notOneBox: { start: 314, end: 324 },
+} as const;
+
+export const CHAPTER_06_SCENES = {
+    failureReality: { start: 324, end: 331 },
+    redundancyFailover: { start: 331, end: 359 },
+    gracefulDegradation: { start: 359, end: 368 },
+    reliabilityEngineering: { start: 368, end: 384 },
+} as const;
+
+export const CHAPTER_07_SCENES = {
+    scalingQuestion: { start: 384, end: 395 },
+    restaurantExpansion: { start: 395, end: 401 },
+    horizontalScaling: { start: 401, end: 411 },
+    autoScaling: { start: 411, end: 427 },
+    scalingDiscipline: { start: 427, end: 432 },
+} as const;
+
+export const CHAPTER_08_SCENES = {
+    uploadProcessing: { start: 432, end: 441 },
+    distributedDelivery: { start: 441, end: 446 },
+    adaptivePlayback: { start: 446, end: 449 },
+    resilience: { start: 449, end: 457 },
+    notFailureProof: { start: 457, end: 468 },
+    finalSystemReveal: { start: 468, end: 478 },
+} as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
