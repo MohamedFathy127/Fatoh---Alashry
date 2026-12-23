@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, SceneArrow, sceneProgress } from "../Chapter01/Shared";
+import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
 
 export const FinalSystemRevealScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const flow = sceneProgress(localSeconds, 0.2, 3.2);
