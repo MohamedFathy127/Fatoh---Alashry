@@ -55,4 +55,11 @@ export const CHAPTER_05_SCENES = {
     notOneBox: { start: 314, end: 324 },
 } as const;
 
+export const CHAPTER_06_SCENES = {
+    failureReality: { start: 324, end: 331 },
+    redundancyFailover: { start: 331, end: 359 },
+    gracefulDegradation: { start: 359, end: 368 },
+    reliabilityEngineering: { start: 368, end: 384 },
+} as const;
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
