@@ -1,11 +1,10 @@
 export const FPS = 30;
-
-// The approved sentence timestamps are measured on the narration timeline.
 export const SOURCE_TIMELINE_END_SECONDS = 478;
-export const AUDIO_DURATION_SECONDS = 478;
+export const AUDIO_DURATION_SECONDS = 594.552;
 export const DURATION_IN_FRAMES = Math.ceil(AUDIO_DURATION_SECONDS * FPS);
 
-export const toTimelineSeconds = (sourceSeconds: number) => sourceSeconds;
+export const toTimelineSeconds = (sourceSeconds: number) =>
+    (sourceSeconds / SOURCE_TIMELINE_END_SECONDS) * AUDIO_DURATION_SECONDS;
 
 export const CHAPTERS = [
     { id: "opening", start: 0, end: 39, label: "المقدمة وسؤال كيف يعمل يوتيوب؟" },
