@@ -30,8 +30,8 @@ export const SceneCard: React.FC<{
       padding: 22,
       borderRadius: 22,
       border: `1.5px solid ${accent ? BRAND.accent : BRAND.border}`,
-      background: "linear-gradient(145deg, #202027 0%, #18181D 78%)",
-      boxShadow: accent ? `0 0 34px ${BRAND.accent}20` : "0 16px 36px #00000024",
+      background: `linear-gradient(145deg, ${BRAND.surface} 0%, ${BRAND.background} 100%)`,
+      boxShadow: accent ? `0 0 34px ${BRAND.accent}20` : "0 16px 36px rgba(0, 0, 0, 0.24)",
       opacity,
       direction: "rtl",
     }}
