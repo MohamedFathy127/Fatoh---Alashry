@@ -22,9 +22,16 @@ export const Chapter07: React.FC = () => {
   const seconds = frame / FPS;
   const chapter = CHAPTERS[6];
   const chapterOpacity = opacityForRange(seconds, toTimelineSeconds(chapter.start), toTimelineSeconds(chapter.end));
+  if (chapterOpacity <= 0) return null;
+
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
   const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+  const questionOpacity = sceneOpacity(CHAPTER_07_SCENES.scalingQuestion);
+  const expansionOpacity = sceneOpacity(CHAPTER_07_SCENES.restaurantExpansion);
+  const horizontalOpacity = sceneOpacity(CHAPTER_07_SCENES.horizontalScaling);
+  const autoOpacity = sceneOpacity(CHAPTER_07_SCENES.autoScaling);
+  const disciplineOpacity = sceneOpacity(CHAPTER_07_SCENES.scalingDiscipline);
 
   return (
     <div style={{
@@ -34,11 +41,11 @@ export const Chapter07: React.FC = () => {
     }}>
       <div style={{ position: "absolute", left: 360, top: 100, width: 560, height: 560, borderRadius: "50%", background: `radial-gradient(circle, ${BRAND.accent}0D, transparent 68%)` }} />
       <div style={{ position: "absolute", inset: 0, opacity: 0.16, backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
-      <ScalingQuestionScene opacity={sceneOpacity(CHAPTER_07_SCENES.scalingQuestion)} localSeconds={localTime(CHAPTER_07_SCENES.scalingQuestion.start)} />
-      <RestaurantExpansionScene opacity={sceneOpacity(CHAPTER_07_SCENES.restaurantExpansion)} localSeconds={localTime(CHAPTER_07_SCENES.restaurantExpansion.start)} />
-      <HorizontalScalingScene opacity={sceneOpacity(CHAPTER_07_SCENES.horizontalScaling)} localSeconds={localTime(CHAPTER_07_SCENES.horizontalScaling.start)} />
-      <AutoScalingScene opacity={sceneOpacity(CHAPTER_07_SCENES.autoScaling)} localSeconds={localTime(CHAPTER_07_SCENES.autoScaling.start)} />
-      <ScalingDisciplineScene opacity={sceneOpacity(CHAPTER_07_SCENES.scalingDiscipline)} localSeconds={localTime(CHAPTER_07_SCENES.scalingDiscipline.start)} />
+      {questionOpacity > 0 ? <ScalingQuestionScene opacity={questionOpacity} localSeconds={localTime(CHAPTER_07_SCENES.scalingQuestion.start)} /> : null}
+      {expansionOpacity > 0 ? <RestaurantExpansionScene opacity={expansionOpacity} localSeconds={localTime(CHAPTER_07_SCENES.restaurantExpansion.start)} /> : null}
+      {horizontalOpacity > 0 ? <HorizontalScalingScene opacity={horizontalOpacity} localSeconds={localTime(CHAPTER_07_SCENES.horizontalScaling.start)} /> : null}
+      {autoOpacity > 0 ? <AutoScalingScene opacity={autoOpacity} localSeconds={localTime(CHAPTER_07_SCENES.autoScaling.start)} /> : null}
+      {disciplineOpacity > 0 ? <ScalingDisciplineScene opacity={disciplineOpacity} localSeconds={localTime(CHAPTER_07_SCENES.scalingDiscipline.start)} /> : null}
     </div>
   );
 };

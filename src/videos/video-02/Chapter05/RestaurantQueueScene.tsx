@@ -20,9 +20,9 @@ export const RestaurantQueueScene: React.FC<{ opacity: number; localSeconds: num
         dx={24}
         dy={8}
         scaleFrom={0.92}
-        origin={{ x: 910, y: 344 }}
+        origin={{ x: 910, y: 345 }}
       >
-        <SceneCard x={760} y={285} width={300} height={118} accent>
+        <SceneCard x={760} y={268} width={300} height={154} accent>
           <SceneLabel color={BRAND.accent}>ONE CASHIER</SceneLabel>
           <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center" }}>كاشير واحد</div>
           <div style={{ color: BRAND.accent, fontSize: 14, textAlign: "center", marginTop: 8 }}>ضغط متراكم</div>
@@ -71,7 +71,7 @@ export const RestaurantQueueScene: React.FC<{ opacity: number; localSeconds: num
         <FlowPath x1={750} y1={345} x2={585} y2={345} curve={-16} progress={overload} seconds={localSeconds} packets={2} speed={0.9} />
       </StageSvg>
 
-      <div style={{ position: "absolute", left: 250, top: 490, display: "flex", gap: 18, opacity: idle }}>
+      <div style={{ position: "absolute", left: 367, top: 474, display: "flex", gap: 18, opacity: idle }}>
         {["كاشير 2", "كاشير 3", "كاشير 4"].map((name, index) => {
           const idleIn = prog(localSeconds, 4 + index * 0.18, 4.5 + index * 0.18);
           return (
@@ -79,7 +79,7 @@ export const RestaurantQueueScene: React.FC<{ opacity: number; localSeconds: num
               key={name}
               style={{
                 width: 170,
-                height: 72,
+                height: 68,
                 borderRadius: 17,
                 border: `1px solid ${BRAND.border}`,
                 background: BRAND.surface,
@@ -96,7 +96,7 @@ export const RestaurantQueueScene: React.FC<{ opacity: number; localSeconds: num
         })}
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 594, textAlign: "center", color: BRAND.warning, fontSize: 18, fontWeight: 800, ...enterStyle(idle, { dy: 12 }) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 556, textAlign: "center", color: BRAND.warning, fontSize: 18, fontWeight: 800, ...enterStyle(idle, { dy: 12 }) }}>
         المشكلة في توزيع الشغل.. مش في عدد الكاشيرات
       </div>
     </div>

@@ -28,9 +28,15 @@ export const Chapter06: React.FC = () => {
         toTimelineSeconds(chapter.start),
         toTimelineSeconds(chapter.end),
     );
+    if (chapterOpacity <= 0) return null;
+
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
     const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+    const failureOpacity = sceneOpacity(CHAPTER_06_SCENES.failureReality);
+    const redundancyOpacity = sceneOpacity(CHAPTER_06_SCENES.redundancyFailover);
+    const gracefulOpacity = sceneOpacity(CHAPTER_06_SCENES.gracefulDegradation);
+    const engineeringOpacity = sceneOpacity(CHAPTER_06_SCENES.reliabilityEngineering);
 
     return (
         <div
@@ -64,22 +70,30 @@ export const Chapter06: React.FC = () => {
                 backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`,
                 backgroundSize: "28px 28px",
             }} />
-            <FailureRealityScene
-                opacity={sceneOpacity(CHAPTER_06_SCENES.failureReality)}
-                localSeconds={localTime(CHAPTER_06_SCENES.failureReality.start)}
-            />
-            <RedundancyFailoverScene
-                opacity={sceneOpacity(CHAPTER_06_SCENES.redundancyFailover)}
-                localSeconds={localTime(CHAPTER_06_SCENES.redundancyFailover.start)}
-            />
-            <GracefulDegradationScene
-                opacity={sceneOpacity(CHAPTER_06_SCENES.gracefulDegradation)}
-                localSeconds={localTime(CHAPTER_06_SCENES.gracefulDegradation.start)}
-            />
-            <ReliabilityEngineeringScene
-                opacity={sceneOpacity(CHAPTER_06_SCENES.reliabilityEngineering)}
-                localSeconds={localTime(CHAPTER_06_SCENES.reliabilityEngineering.start)}
-            />
+            {failureOpacity > 0 ? (
+                <FailureRealityScene
+                    opacity={failureOpacity}
+                    localSeconds={localTime(CHAPTER_06_SCENES.failureReality.start)}
+                />
+            ) : null}
+            {redundancyOpacity > 0 ? (
+                <RedundancyFailoverScene
+                    opacity={redundancyOpacity}
+                    localSeconds={localTime(CHAPTER_06_SCENES.redundancyFailover.start)}
+                />
+            ) : null}
+            {gracefulOpacity > 0 ? (
+                <GracefulDegradationScene
+                    opacity={gracefulOpacity}
+                    localSeconds={localTime(CHAPTER_06_SCENES.gracefulDegradation.start)}
+                />
+            ) : null}
+            {engineeringOpacity > 0 ? (
+                <ReliabilityEngineeringScene
+                    opacity={engineeringOpacity}
+                    localSeconds={localTime(CHAPTER_06_SCENES.reliabilityEngineering.start)}
+                />
+            ) : null}
         </div>
     );
 };

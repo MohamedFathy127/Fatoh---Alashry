@@ -26,11 +26,16 @@ export const Chapter02: React.FC = () => {
     const chapterStart = toTimelineSeconds(chapter.start);
     const chapterEnd = toTimelineSeconds(chapter.end);
     const chapterOpacity = opacityForRange(seconds, chapterStart, chapterEnd);
+    if (chapterOpacity <= 0) return null;
 
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
 
     const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+    const deviceProblemOpacity = sceneOpacity(CHAPTER_02_SCENES.deviceProblem);
+    const processingOpacity = sceneOpacity(CHAPTER_02_SCENES.processing);
+    const codecOpacity = sceneOpacity(CHAPTER_02_SCENES.codec);
+    const outputsOpacity = sceneOpacity(CHAPTER_02_SCENES.outputs);
 
     return (
         <div
@@ -69,22 +74,30 @@ export const Chapter02: React.FC = () => {
                 }}
             />
 
-            <DeviceProblemScene
-                opacity={sceneOpacity(CHAPTER_02_SCENES.deviceProblem)}
-                localSeconds={localTime(CHAPTER_02_SCENES.deviceProblem.start)}
-            />
-            <ProcessingPipelineScene
-                opacity={sceneOpacity(CHAPTER_02_SCENES.processing)}
-                localSeconds={localTime(CHAPTER_02_SCENES.processing.start)}
-            />
-            <CodecCompressionScene
-                opacity={sceneOpacity(CHAPTER_02_SCENES.codec)}
-                localSeconds={localTime(CHAPTER_02_SCENES.codec.start)}
-            />
-            <PreparedOutputsScene
-                opacity={sceneOpacity(CHAPTER_02_SCENES.outputs)}
-                localSeconds={localTime(CHAPTER_02_SCENES.outputs.start)}
-            />
+            {deviceProblemOpacity > 0 ? (
+                <DeviceProblemScene
+                    opacity={deviceProblemOpacity}
+                    localSeconds={localTime(CHAPTER_02_SCENES.deviceProblem.start)}
+                />
+            ) : null}
+            {processingOpacity > 0 ? (
+                <ProcessingPipelineScene
+                    opacity={processingOpacity}
+                    localSeconds={localTime(CHAPTER_02_SCENES.processing.start)}
+                />
+            ) : null}
+            {codecOpacity > 0 ? (
+                <CodecCompressionScene
+                    opacity={codecOpacity}
+                    localSeconds={localTime(CHAPTER_02_SCENES.codec.start)}
+                />
+            ) : null}
+            {outputsOpacity > 0 ? (
+                <PreparedOutputsScene
+                    opacity={outputsOpacity}
+                    localSeconds={localTime(CHAPTER_02_SCENES.outputs.start)}
+                />
+            ) : null}
         </div>
     );
 };

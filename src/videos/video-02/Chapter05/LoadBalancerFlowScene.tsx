@@ -10,7 +10,7 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 132, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 116, textAlign: "center" }}>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900, ...enterStyle(titleIn, { dy: -14 }) }}>نوزّع الطلبات بدل ما نكدّسها</div>
       </div>
 
@@ -19,9 +19,9 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
         dx={26}
         dy={8}
         scaleFrom={0.92}
-        origin={{ x: 992, y: 380 }}
+        origin={{ x: 990, y: 380 }}
       >
-        <SceneCard x={870} y={320} width={245} height={120}>
+        <SceneCard x={865} y={306} width={250} height={148}>
           <SceneLabel>INCOMING</SceneLabel>
           <div style={{ color: BRAND.text, fontSize: 24, fontWeight: 900, textAlign: "center" }}>طلبات المشاهدة</div>
           <div style={{ color: BRAND.muted, fontFamily: BRAND.fontMono, fontSize: 13, textAlign: "center", marginTop: 8 }}>REQUESTS</div>
@@ -30,7 +30,7 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
 
       <StageSvg>
         <FlowPath
-          x1={860}
+          x1={855}
           y1={380}
           x2={700}
           y2={380}
@@ -45,8 +45,8 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
             key={n}
             x1={430}
             y1={380}
-            x2={250}
-            y2={235 + n * 145}
+            x2={262}
+            y2={240 + n * 140}
             progress={sceneProgress(localSeconds, 2.7 + n * 0.22, 4.5 + n * 0.22)}
             seconds={localSeconds + n * 0.18}
             color={BRAND.success}
@@ -78,12 +78,12 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
             dx={-18}
             dy={8}
             scaleFrom={0.9}
-            origin={{ x: 160, y: 235 + n * 145 }}
+            origin={{ x: 160, y: 240 + n * 140 }}
           >
-            <SceneCard x={65} y={185 + n * 145} width={190} height={100}>
+            <SceneCard x={65} y={174 + n * 140} width={190} height={132}>
               <SceneLabel color={BRAND.success}>SERVER 0{n + 1}</SceneLabel>
-              <div style={{ color: BRAND.text, fontSize: 22, fontWeight: 900, textAlign: "center" }}>خادم {String.fromCharCode(65 + n)}</div>
-              <div style={{ color: BRAND.muted, fontSize: 13, textAlign: "center", marginTop: 6 }}>جزء من الطلبات</div>
+              <div style={{ color: BRAND.text, fontSize: 21, fontWeight: 900, textAlign: "center" }}>خادم {String.fromCharCode(65 + n)}</div>
+              <div style={{ color: BRAND.muted, fontSize: 13, textAlign: "center", marginTop: 4 }}>جزء من الطلبات</div>
             </SceneCard>
           </MotionLayer>
         );

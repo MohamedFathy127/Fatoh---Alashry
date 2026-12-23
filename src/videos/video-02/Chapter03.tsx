@@ -27,10 +27,16 @@ export const Chapter03: React.FC = () => {
     const chapterStart = toTimelineSeconds(chapter.start);
     const chapterEnd = toTimelineSeconds(chapter.end);
     const chapterOpacity = opacityForRange(seconds, chapterStart, chapterEnd);
+    if (chapterOpacity <= 0) return null;
 
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
     const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+    const bottleneckOpacity = sceneOpacity(CHAPTER_03_SCENES.bottleneck);
+    const distributedOpacity = sceneOpacity(CHAPTER_03_SCENES.distributed);
+    const cdnOpacity = sceneOpacity(CHAPTER_03_SCENES.cdn);
+    const ggcOpacity = sceneOpacity(CHAPTER_03_SCENES.ggc);
+    const cacheDecisionOpacity = sceneOpacity(CHAPTER_03_SCENES.cacheDecision);
 
     return (
         <div
@@ -68,26 +74,36 @@ export const Chapter03: React.FC = () => {
                     backgroundSize: "28px 28px",
                 }}
             />
-            <SinglePointBottleneckScene
-                opacity={sceneOpacity(CHAPTER_03_SCENES.bottleneck)}
-                localSeconds={localTime(CHAPTER_03_SCENES.bottleneck.start)}
-            />
-            <DistributedSystemScene
-                opacity={sceneOpacity(CHAPTER_03_SCENES.distributed)}
-                localSeconds={localTime(CHAPTER_03_SCENES.distributed.start)}
-            />
-            <CdnLibraryScene
-                opacity={sceneOpacity(CHAPTER_03_SCENES.cdn)}
-                localSeconds={localTime(CHAPTER_03_SCENES.cdn.start)}
-            />
-            <GgcCacheScene
-                opacity={sceneOpacity(CHAPTER_03_SCENES.ggc)}
-                localSeconds={localTime(CHAPTER_03_SCENES.ggc.start)}
-            />
-            <CacheHitMissScene
-                opacity={sceneOpacity(CHAPTER_03_SCENES.cacheDecision)}
-                localSeconds={localTime(CHAPTER_03_SCENES.cacheDecision.start)}
-            />
+            {bottleneckOpacity > 0 ? (
+                <SinglePointBottleneckScene
+                    opacity={bottleneckOpacity}
+                    localSeconds={localTime(CHAPTER_03_SCENES.bottleneck.start)}
+                />
+            ) : null}
+            {distributedOpacity > 0 ? (
+                <DistributedSystemScene
+                    opacity={distributedOpacity}
+                    localSeconds={localTime(CHAPTER_03_SCENES.distributed.start)}
+                />
+            ) : null}
+            {cdnOpacity > 0 ? (
+                <CdnLibraryScene
+                    opacity={cdnOpacity}
+                    localSeconds={localTime(CHAPTER_03_SCENES.cdn.start)}
+                />
+            ) : null}
+            {ggcOpacity > 0 ? (
+                <GgcCacheScene
+                    opacity={ggcOpacity}
+                    localSeconds={localTime(CHAPTER_03_SCENES.ggc.start)}
+                />
+            ) : null}
+            {cacheDecisionOpacity > 0 ? (
+                <CacheHitMissScene
+                    opacity={cacheDecisionOpacity}
+                    localSeconds={localTime(CHAPTER_03_SCENES.cacheDecision.start)}
+                />
+            ) : null}
         </div>
     );
 };

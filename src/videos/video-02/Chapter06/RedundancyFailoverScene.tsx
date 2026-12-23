@@ -69,7 +69,7 @@ export const RedundancyFailoverScene: React.FC<{ opacity: number; localSeconds: 
 
       <StageSvg>
         <FlowPath x1={820} y1={350} x2={465} y2={350} curve={-14} progress={detect} seconds={localSeconds} packets={2} speed={0.85} />
-        <FlowPath x1={500} y1={420} x2={360} y2={500} progress={switchPath} seconds={localSeconds} packets={2} speed={0.85} color={BRAND.success} />
+        <FlowPath x1={300} y1={428} x2={300} y2={460} curve={0} progress={switchPath} seconds={localSeconds} packets={2} speed={0.85} color={BRAND.success} />
       </StageSvg>
 
       <MotionLayer
@@ -90,17 +90,17 @@ export const RedundancyFailoverScene: React.FC<{ opacity: number; localSeconds: 
         progress={serving}
         dy={16}
         scaleFrom={0.88}
-        origin={{ x: 640, y: 530 }}
+        origin={{ x: 300, y: 512 }}
       >
-        <div style={{ position: "absolute", left: 450, top: 490, width: 380, height: 80, borderRadius: 18, border: `1px solid ${BRAND.success}`, background: BRAND.success + "12", display: "grid", placeItems: "center" }}>
+        <div style={{ position: "absolute", left: 150, top: 468, width: 300, height: 88, borderRadius: 18, border: `1px solid ${BRAND.success}`, background: BRAND.success + "12", boxShadow: `0 0 22px ${BRAND.success}22`, display: "grid", placeItems: "center" }}>
           <div>
-            <div style={{ color: BRAND.success, fontFamily: BRAND.fontMono, fontSize: 12, textAlign: "center" }}>FAILOVER</div>
-            <div style={{ color: BRAND.text, fontSize: 23, fontWeight: 900 }}>تحويل الخدمة للبديل</div>
+            <div style={{ color: BRAND.success, fontFamily: BRAND.fontMono, fontSize: 12, textAlign: "center", marginBottom: 4 }}>FAILOVER</div>
+            <div style={{ color: BRAND.text, fontSize: 23, fontWeight: 900, textAlign: "center" }}>تحويل الخدمة للبديل</div>
           </div>
         </div>
       </MotionLayer>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 610, textAlign: "center", color: BRAND.muted, fontSize: 16, ...enterStyle(prog(localSeconds, 20.4, 21.6), { dy: 12 }) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 570, textAlign: "center", color: BRAND.muted, fontSize: 16, ...enterStyle(prog(localSeconds, 20.4, 21.6), { dy: 12 }) }}>
         وجود بديل يقلل احتمال توقف الخدمة بالكامل
       </div>
     </div>

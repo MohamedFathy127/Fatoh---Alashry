@@ -28,9 +28,15 @@ export const Chapter05: React.FC = () => {
         toTimelineSeconds(chapter.start),
         toTimelineSeconds(chapter.end),
     );
+    if (chapterOpacity <= 0) return null;
+
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
     const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+    const queueOpacity = sceneOpacity(CHAPTER_05_SCENES.restaurantQueue);
+    const flowOpacity = sceneOpacity(CHAPTER_05_SCENES.loadBalancerFlow);
+    const factorsOpacity = sceneOpacity(CHAPTER_05_SCENES.distributionFactors);
+    const notOneBoxOpacity = sceneOpacity(CHAPTER_05_SCENES.notOneBox);
 
     return (
         <div
@@ -64,22 +70,30 @@ export const Chapter05: React.FC = () => {
                 backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`,
                 backgroundSize: "28px 28px",
             }} />
-            <RestaurantQueueScene
-                opacity={sceneOpacity(CHAPTER_05_SCENES.restaurantQueue)}
-                localSeconds={localTime(CHAPTER_05_SCENES.restaurantQueue.start)}
-            />
-            <LoadBalancerFlowScene
-                opacity={sceneOpacity(CHAPTER_05_SCENES.loadBalancerFlow)}
-                localSeconds={localTime(CHAPTER_05_SCENES.loadBalancerFlow.start)}
-            />
-            <DistributionFactorsScene
-                opacity={sceneOpacity(CHAPTER_05_SCENES.distributionFactors)}
-                localSeconds={localTime(CHAPTER_05_SCENES.distributionFactors.start)}
-            />
-            <NotOneBoxScene
-                opacity={sceneOpacity(CHAPTER_05_SCENES.notOneBox)}
-                localSeconds={localTime(CHAPTER_05_SCENES.notOneBox.start)}
-            />
+            {queueOpacity > 0 ? (
+                <RestaurantQueueScene
+                    opacity={queueOpacity}
+                    localSeconds={localTime(CHAPTER_05_SCENES.restaurantQueue.start)}
+                />
+            ) : null}
+            {flowOpacity > 0 ? (
+                <LoadBalancerFlowScene
+                    opacity={flowOpacity}
+                    localSeconds={localTime(CHAPTER_05_SCENES.loadBalancerFlow.start)}
+                />
+            ) : null}
+            {factorsOpacity > 0 ? (
+                <DistributionFactorsScene
+                    opacity={factorsOpacity}
+                    localSeconds={localTime(CHAPTER_05_SCENES.distributionFactors.start)}
+                />
+            ) : null}
+            {notOneBoxOpacity > 0 ? (
+                <NotOneBoxScene
+                    opacity={notOneBoxOpacity}
+                    localSeconds={localTime(CHAPTER_05_SCENES.notOneBox.start)}
+                />
+            ) : null}
         </div>
     );
 };

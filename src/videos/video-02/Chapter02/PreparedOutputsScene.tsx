@@ -24,7 +24,7 @@ export const PreparedOutputsScene: React.FC<{ opacity: number; localSeconds: num
         <div style={{ color: BRAND.text, fontSize: 29, fontWeight: 900, ...enterStyle(titleIn, { dy: -14 }) }}>النتيجة: اختيارات تشغيل متعددة</div>
       </div>
 
-      <div style={{ position: "absolute", left: 260, right: 260, top: 260, display: "flex", flexDirection: "column", gap: 13 }}>
+      <div style={{ position: "absolute", left: 260, right: 260, top: 262, display: "flex", flexDirection: "column", gap: 15 }}>
         {OUTPUTS.map((item, index) => {
           const progress = sceneProgress(localSeconds, 0.6 + index * 0.45, 2.5 + index * 0.45);
           const eased = easeOutCubic(progress);
@@ -53,9 +53,9 @@ export const PreparedOutputsScene: React.FC<{ opacity: number; localSeconds: num
         progress={note}
         dy={18}
         scaleFrom={0.94}
-        origin={{ x: 640, y: 574 }}
+        origin={{ x: 640, y: 528 }}
       >
-        <SceneCard x={320} y={535} width={640} height={78} accent>
+        <SceneCard x={320} y={472} width={640} height={112} accent>
           <div style={{ color: BRAND.text, fontSize: 18, fontWeight: 800, textAlign: "center" }}>
             مش كل فيديو لازم يطلع منه كل النسخ دي
           </div>

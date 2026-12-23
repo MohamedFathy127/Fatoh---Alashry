@@ -8,7 +8,7 @@ export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSecond
   const pressure = sceneProgress(localSeconds, 15, 27);
   const titleIn = prog(localSeconds, 0, 0.6);
   const cardIn = prog(localSeconds, 0.15, 0.85);
-  const pressurePulse = 1 + Math.sin(localSeconds * 2.4) * 0.006 * pressure;
+  const pressurePulse = 0.55 + 0.45 * Math.abs(Math.sin(localSeconds * 2.4));
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
@@ -26,9 +26,9 @@ export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSecond
               <FlowPath
                 x1={x + 38}
                 y1={505}
-                x2={640}
-                y2={428}
-                curve={-70}
+                x2={560 + n * 40}
+                y2={392}
+                curve={10}
                 progress={p}
                 seconds={localSeconds}
                 packets={1}
@@ -51,15 +51,23 @@ export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSecond
         progress={cardIn}
         dy={18}
         scaleFrom={0.93}
-        origin={{ x: 640, y: 343 }}
+        origin={{ x: 640, y: 298 }}
       >
-        <SceneCard x={490} y={260} width={300} height={166} accent>
+        <SceneCard x={490} y={212} width={300} height={172} accent>
+          <div
+            style={{
+              position: "absolute",
+              inset: -1,
+              borderRadius: 22,
+              border: `1.5px solid ${BRAND.accent}`,
+              boxShadow: `0 0 ${14 + 10 * pressurePulse}px ${BRAND.accent}`,
+              opacity: pressure * (0.3 + 0.45 * pressurePulse),
+              pointerEvents: "none",
+            }}
+          />
           <div style={{ textAlign: "center", color: BRAND.accent, fontFamily: BRAND.fontMono, fontSize: 12 }}>ONE CENTRAL LIBRARY</div>
           <div style={{ textAlign: "center", color: BRAND.text, fontSize: 27, fontWeight: 900, marginTop: 18 }}>مكتبة واحدة</div>
           <div style={{ textAlign: "center", color: BRAND.muted, fontSize: 15, marginTop: 9 }}>مصدر واحد لكل الطلبات</div>
-          <div style={{ position: "absolute", left: 18, right: 18, bottom: 13, height: 5, borderRadius: 9, background: BRAND.border, overflow: "hidden" }}>
-            <div style={{ width: `${clamp01(pressure) * 100}%`, height: "100%", background: BRAND.accent, transform: `scaleY(${pressurePulse})` }} />
-          </div>
         </SceneCard>
       </MotionLayer>
 
@@ -68,7 +76,7 @@ export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSecond
           position: "absolute",
           left: 0,
           right: 0,
-          top: 590,
+          top: 566,
           textAlign: "center",
           color: BRAND.warning,
           fontSize: 18,

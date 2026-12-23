@@ -23,9 +23,17 @@ export const Chapter08: React.FC = () => {
   const seconds = frame / FPS;
   const chapter = CHAPTERS[7];
   const chapterOpacity = opacityForRange(seconds, toTimelineSeconds(chapter.start), toTimelineSeconds(chapter.end));
+  if (chapterOpacity <= 0) return null;
+
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
   const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+  const uploadOpacity = sceneOpacity(CHAPTER_08_SCENES.uploadProcessing);
+  const deliveryOpacity = sceneOpacity(CHAPTER_08_SCENES.distributedDelivery);
+  const playbackOpacity = sceneOpacity(CHAPTER_08_SCENES.adaptivePlayback);
+  const resilienceOpacity = sceneOpacity(CHAPTER_08_SCENES.resilience);
+  const notFailureProofOpacity = sceneOpacity(CHAPTER_08_SCENES.notFailureProof);
+  const finalRevealOpacity = sceneOpacity(CHAPTER_08_SCENES.finalSystemReveal);
 
   return (
     <div style={{
@@ -35,12 +43,12 @@ export const Chapter08: React.FC = () => {
     }}>
       <div style={{ position: "absolute", left: 360, top: 100, width: 560, height: 560, borderRadius: "50%", background: `radial-gradient(circle, ${BRAND.accent}0D, transparent 68%)` }} />
       <div style={{ position: "absolute", inset: 0, opacity: 0.16, backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
-      <UploadProcessingRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.uploadProcessing)} localSeconds={localTime(CHAPTER_08_SCENES.uploadProcessing.start)} />
-      <DistributedDeliveryRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.distributedDelivery)} localSeconds={localTime(CHAPTER_08_SCENES.distributedDelivery.start)} />
-      <AdaptivePlaybackRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.adaptivePlayback)} localSeconds={localTime(CHAPTER_08_SCENES.adaptivePlayback.start)} />
-      <ResilienceRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.resilience)} localSeconds={localTime(CHAPTER_08_SCENES.resilience.start)} />
-      <NotFailureProofScene opacity={sceneOpacity(CHAPTER_08_SCENES.notFailureProof)} localSeconds={localTime(CHAPTER_08_SCENES.notFailureProof.start)} />
-      <FinalSystemRevealScene opacity={sceneOpacity(CHAPTER_08_SCENES.finalSystemReveal)} localSeconds={localTime(CHAPTER_08_SCENES.finalSystemReveal.start)} />
+      {uploadOpacity > 0 ? <UploadProcessingRecapScene opacity={uploadOpacity} localSeconds={localTime(CHAPTER_08_SCENES.uploadProcessing.start)} /> : null}
+      {deliveryOpacity > 0 ? <DistributedDeliveryRecapScene opacity={deliveryOpacity} localSeconds={localTime(CHAPTER_08_SCENES.distributedDelivery.start)} /> : null}
+      {playbackOpacity > 0 ? <AdaptivePlaybackRecapScene opacity={playbackOpacity} localSeconds={localTime(CHAPTER_08_SCENES.adaptivePlayback.start)} /> : null}
+      {resilienceOpacity > 0 ? <ResilienceRecapScene opacity={resilienceOpacity} localSeconds={localTime(CHAPTER_08_SCENES.resilience.start)} /> : null}
+      {notFailureProofOpacity > 0 ? <NotFailureProofScene opacity={notFailureProofOpacity} localSeconds={localTime(CHAPTER_08_SCENES.notFailureProof.start)} /> : null}
+      {finalRevealOpacity > 0 ? <FinalSystemRevealScene opacity={finalRevealOpacity} localSeconds={localTime(CHAPTER_08_SCENES.finalSystemReveal.start)} /> : null}
     </div>
   );
 };

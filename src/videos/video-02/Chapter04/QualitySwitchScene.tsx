@@ -21,9 +21,9 @@ export const QualitySwitchScene: React.FC<{ opacity: number; localSeconds: numbe
         scaleFrom={0.93}
         origin={{ x: 640, y: 375 }}
       >
-        <SceneCard x={350} y={270} width={580} height={210} accent>
+        <SceneCard x={350} y={262} width={580} height={226} accent>
           <SceneLabel>PLAYBACK QUALITY</SceneLabel>
-          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 22, marginTop: 30 }}>
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 22, marginTop: 20 }}>
             <div
               style={{
                 width: 130,
@@ -64,11 +64,11 @@ export const QualitySwitchScene: React.FC<{ opacity: number; localSeconds: numbe
               <div style={{ color: BRAND.warning, fontFamily: BRAND.fontMono, fontSize: 24, fontWeight: 800 }}>360p</div>
             </div>
           </div>
-          <div style={{ color: BRAND.text, fontSize: 16, fontWeight: 800, textAlign: "center", marginTop: 18, ...enterStyle(finish, { dy: 10 }) }}>استمرار المشاهدة بأقل تقطيع</div>
+          <div style={{ color: BRAND.text, fontSize: 16, fontWeight: 800, textAlign: "center", marginTop: 14, ...enterStyle(finish, { dy: 10 }) }}>استمرار المشاهدة بأقل تقطيع</div>
         </SceneCard>
       </MotionLayer>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 550, textAlign: "center", color: BRAND.muted, fontSize: 17, ...enterStyle(prog(localSeconds, 5.1, 6.3), { dy: 12 }) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 540, textAlign: "center", color: BRAND.muted, fontSize: 17, ...enterStyle(prog(localSeconds, 5.1, 6.3), { dy: 12 }) }}>
         الهدف مش أعلى جودة دائمًا.. الهدف أفضل تشغيل ممكن
       </div>
     </div>
