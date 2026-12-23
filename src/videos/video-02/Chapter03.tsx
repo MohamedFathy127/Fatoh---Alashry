@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BRAND } from "../../brand/tokens";
-import { CHAPTER_03_SCENES, CHAPTERS, FPS, toTimelineSeconds } from "./timings";
+import { CHAPTER_03_SCENES, CHAPTERS, FPS, toSourceTimelineSeconds, toTimelineSeconds } from "./timings";
 import { SinglePointBottleneckScene } from "./Chapter03/SinglePointBottleneckScene";
 import { DistributedSystemScene } from "./Chapter03/DistributedSystemScene";
 import { CdnLibraryScene } from "./Chapter03/CdnLibraryScene";
@@ -30,7 +30,7 @@ export const Chapter03: React.FC = () => {
 
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
-    const localTime = (start: number) => seconds - toTimelineSeconds(start);
+    const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
 
     return (
         <div

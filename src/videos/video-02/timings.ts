@@ -3,8 +3,90 @@ export const SOURCE_TIMELINE_END_SECONDS = 478;
 export const AUDIO_DURATION_SECONDS = 594.552;
 export const DURATION_IN_FRAMES = Math.ceil(AUDIO_DURATION_SECONDS * FPS);
 
+/**
+ * The visual scenes keep their original authored timeline (0–478s).
+ * These anchors warp that timeline onto the timestamped audio timeline.
+ * Each anchor is a scene boundary taken from the supplied transcript.
+ */
+const TIMELINE_ANCHORS = [
+    [0, 0],
+    [4, 5],
+    [7, 8],
+    [16, 18],
+    [25, 28],
+    [28, 31],
+    [39, 41],
+    [64, 70],
+    [81, 89],
+    [102, 114],
+    [112, 129],
+    [147, 171],
+    [164, 194],
+    [193, 230],
+    [219, 257],
+    [241, 286],
+    [251, 308],
+    [263, 318],
+    [273, 325],
+    [282, 338],
+    [295, 357],
+    [305, 366],
+    [314, 375],
+    [324, 393],
+    [331, 405],
+    [359, 428],
+    [368, 451],
+    [384, 476],
+    [395, 490],
+    [401, 503],
+    [411, 510],
+    [427, 520],
+    [432, 540],
+    [441, 551],
+    [446, 559],
+    [449, 562],
+    [457, 568],
+    [468, 580],
+    [478, 595],
+] as const;
+
+const interpolateAnchors = (
+    value: number,
+    inputIndex: 0 | 1,
+    outputIndex: 0 | 1,
+) => {
+    const first = TIMELINE_ANCHORS[0];
+    const last = TIMELINE_ANCHORS[TIMELINE_ANCHORS.length - 1];
+
+    if (value <= first[inputIndex]) return first[outputIndex];
+    if (value >= last[inputIndex]) return last[outputIndex];
+
+    for (let index = 0; index < TIMELINE_ANCHORS.length - 1; index += 1) {
+        const from = TIMELINE_ANCHORS[index];
+        const to = TIMELINE_ANCHORS[index + 1];
+
+        if (value <= to[inputIndex]) {
+            const progress =
+                (value - from[inputIndex]) /
+                (to[inputIndex] - from[inputIndex]);
+
+            return (
+                from[outputIndex] +
+                progress * (to[outputIndex] - from[outputIndex])
+            );
+        }
+    }
+
+    return last[outputIndex];
+};
+
+// Convert original visual-scene seconds to exact audio seconds.
 export const toTimelineSeconds = (sourceSeconds: number) =>
-    (sourceSeconds / SOURCE_TIMELINE_END_SECONDS) * AUDIO_DURATION_SECONDS;
+    interpolateAnchors(sourceSeconds, 0, 1);
+
+// Convert rendered audio seconds back to the original visual-scene timeline.
+export const toSourceTimelineSeconds = (timelineSeconds: number) =>
+    interpolateAnchors(timelineSeconds, 1, 0);
 
 export const CHAPTERS = [
     { id: "opening", start: 0, end: 39, label: "المقدمة وسؤال كيف يعمل يوتيوب؟" },
@@ -42,7 +124,7 @@ export const CHAPTER_03_SCENES = {
 } as const;
 
 export const CHAPTER_04_SCENES = {
-    bufferProblem: { start: 242, end: 251 },
+    bufferProblem: { start: 241, end: 251 },
     segments: { start: 251, end: 263 },
     adaptiveDecision: { start: 263, end: 273 },
     qualitySwitch: { start: 273, end: 282 },

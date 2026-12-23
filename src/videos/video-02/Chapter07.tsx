@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BRAND } from "../../brand/tokens";
-import { CHAPTERS, CHAPTER_07_SCENES, FPS, toTimelineSeconds } from "./timings";
+import { CHAPTERS, CHAPTER_07_SCENES, FPS, toSourceTimelineSeconds, toTimelineSeconds } from "./timings";
 import { ScalingQuestionScene } from "./Chapter07/ScalingQuestionScene";
 import { RestaurantExpansionScene } from "./Chapter07/RestaurantExpansionScene";
 import { HorizontalScalingScene } from "./Chapter07/HorizontalScalingScene";
@@ -24,7 +24,7 @@ export const Chapter07: React.FC = () => {
   const chapterOpacity = opacityForRange(seconds, toTimelineSeconds(chapter.start), toTimelineSeconds(chapter.end));
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
-  const localTime = (start: number) => seconds - toTimelineSeconds(start);
+  const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
 
   return (
     <div style={{

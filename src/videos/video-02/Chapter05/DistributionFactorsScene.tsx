@@ -1,35 +1,44 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
+import { MotionLayer, enterStyle, prog } from "../Chapter01/Motion";
 import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
 
+const FACTORS = [
+  { x: 100, progress: (s: number) => sceneProgress(s, 0.3, 2), label: "REQUEST LOAD", labelColor: BRAND.accent, title: "عدد الطلبات", detail: "حجم الشغل اللي داخل", tag: "LOAD", tagColor: BRAND.accent },
+  { x: 480, progress: (s: number) => sceneProgress(s, 2, 4), label: "SERVER HEALTH", labelColor: BRAND.success, title: "حالة السيرفر", detail: "هل المورد سليم ومستجيب؟", tag: "HEALTH", tagColor: BRAND.success },
+  { x: 860, progress: (s: number) => sceneProgress(s, 4, 6.5), label: "AVAILABLE CAPACITY", labelColor: BRAND.warning, title: "السعة المتاحة", detail: "يقدر يستقبل شغل قد إيه؟", tag: "CAPACITY", tagColor: BRAND.warning },
+];
+
 export const DistributionFactorsScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
-  const load = sceneProgress(localSeconds, 0.3, 2);
-  const health = sceneProgress(localSeconds, 2, 4);
-  const capacity = sceneProgress(localSeconds, 4, 6.5);
+  const titleIn = prog(localSeconds, 0, 0.55);
+
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 132, textAlign: "center" }}>
-        <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>التوزيع ممكن يراعي أكتر من عامل</div>
+        <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900, ...enterStyle(titleIn, { dy: -14 }) }}>التوزيع ممكن يراعي أكتر من عامل</div>
       </div>
-      <SceneCard x={100} y={285} width={320} height={205} opacity={load}>
-        <SceneLabel color={BRAND.accent}>REQUEST LOAD</SceneLabel>
-        <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 20 }}>عدد الطلبات</div>
-        <div style={{ color: BRAND.muted, fontSize: 15, textAlign: "center", marginTop: 10 }}>حجم الشغل اللي داخل</div>
-        <div style={{ color: BRAND.accent, fontFamily: BRAND.fontMono, fontSize: 22, fontWeight: 800, textAlign: "center", marginTop: 17 }}>LOAD</div>
-      </SceneCard>
-      <SceneCard x={480} y={285} width={320} height={205} opacity={health}>
-        <SceneLabel color={BRAND.success}>SERVER HEALTH</SceneLabel>
-        <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 20 }}>حالة السيرفر</div>
-        <div style={{ color: BRAND.muted, fontSize: 15, textAlign: "center", marginTop: 10 }}>هل المورد سليم ومستجيب؟</div>
-        <div style={{ color: BRAND.success, fontFamily: BRAND.fontMono, fontSize: 22, fontWeight: 800, textAlign: "center", marginTop: 17 }}>HEALTH</div>
-      </SceneCard>
-      <SceneCard x={860} y={285} width={320} height={205} opacity={capacity}>
-        <SceneLabel color={BRAND.warning}>AVAILABLE CAPACITY</SceneLabel>
-        <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 20 }}>السعة المتاحة</div>
-        <div style={{ color: BRAND.muted, fontSize: 15, textAlign: "center", marginTop: 10 }}>يقدر يستقبل شغل قد إيه؟</div>
-        <div style={{ color: BRAND.warning, fontFamily: BRAND.fontMono, fontSize: 22, fontWeight: 800, textAlign: "center", marginTop: 17 }}>CAPACITY</div>
-      </SceneCard>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 545, textAlign: "center", color: BRAND.muted, fontSize: 17 }}>
+
+      {FACTORS.map((factor) => {
+        const p = factor.progress(localSeconds);
+        return (
+          <MotionLayer
+            key={factor.tag}
+            progress={p}
+            dy={22}
+            scaleFrom={0.92}
+            origin={{ x: factor.x + 160, y: 387 }}
+          >
+            <SceneCard x={factor.x} y={285} width={320} height={205}>
+              <SceneLabel color={factor.labelColor}>{factor.label}</SceneLabel>
+              <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 20 }}>{factor.title}</div>
+              <div style={{ color: BRAND.muted, fontSize: 15, textAlign: "center", marginTop: 10 }}>{factor.detail}</div>
+              <div style={{ color: factor.tagColor, fontFamily: BRAND.fontMono, fontSize: 22, fontWeight: 800, textAlign: "center", marginTop: 17 }}>{factor.tag}</div>
+            </SceneCard>
+          </MotionLayer>
+        );
+      })}
+
+      <div style={{ position: "absolute", left: 0, right: 0, top: 545, textAlign: "center", color: BRAND.muted, fontSize: 17, ...enterStyle(prog(localSeconds, 5.8, 7.2), { dy: 12 }) }}>
         التفاصيل بتختلف حسب تصميم نظام توزيع الأحمال
       </div>
     </div>
