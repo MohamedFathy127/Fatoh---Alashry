@@ -1,21 +1,100 @@
-import { SceneGraph } from "./SceneGraph";
-import { CHAPTERS } from "./timings";
-import type { SceneSpec } from "./sceneTypes";
+import React from "react";
+import { interpolate, useCurrentFrame } from "remotion";
+import { BRAND } from "../../brand/tokens";
+import { CHAPTER_04_SCENES, CHAPTERS, FPS, toTimelineSeconds } from "./timings";
+import { BufferProblemScene } from "./Chapter04/BufferProblemScene";
+import { SegmentedVideoScene } from "./Chapter04/SegmentedVideoScene";
+import { AdaptiveDecisionScene } from "./Chapter04/AdaptiveDecisionScene";
+import { QualitySwitchScene } from "./Chapter04/QualitySwitchScene";
 
+const CLAMP = {
+    extrapolateLeft: "clamp" as const,
+    extrapolateRight: "clamp" as const,
+};
 
-export const scene: SceneSpec = {
-        eyebrow: "Adaptive Bitrate Streaming",
-        headline: "الجودة تتبع حالة الاتصال",
-        nodes: [
-            { title: "سرعة الإنترنت", detail: "تتغير أثناء المشاهدة", x: 1000, y: 318, tag: "NETWORK", keywords: ["الإنترنت", "الاتصال", "سرعته", "اتصال"] },
-            { title: "مشغل الفيديو", detail: "يختار المستوى المناسب", x: 680, y: 318, tag: "PLAYER", keywords: ["Adaptive", "المشغل", "يختار", "مستوى جودة", "يتغير"] },
-            { title: "أجزاء بجودة عالية", detail: "اتصال سريع · 1080p", x: 350, y: 214, tag: "HIGH", keywords: ["أجزاء صغيرة", "نسخ", "جودة أعلى", "سريع", "1080"] },
-            { title: "أجزاء بجودة أقل", detail: "اتصال أبطأ · 360p", x: 350, y: 422, tag: "LOW", keywords: ["جودة أقل", "السرعة قلت", "360p", "تقل"] },
-            { title: "تشغيل مستمر", detail: "تقليل الانتظار والتقطيع", x: 60, y: 318, tag: "PLAY", keywords: ["تقطيع", "استمرار", "يكمل", "انتظار"] },
-        ],
-        links: [[0, 1], [1, 2], [1, 3], [2, 4], [3, 4]],
-    };
+const opacityForRange = (seconds: number, start: number, end: number) => {
+    const fade = 0.28;
+    const enter = interpolate(seconds, [start, start + fade], [0, 1], CLAMP);
+    const leave = interpolate(seconds, [end - fade, end], [1, 0], CLAMP);
+    return Math.min(enter, leave);
+};
 
-export const Chapter04: React.FC = () => (
-    <SceneGraph scene={scene} start={CHAPTERS[3].start} end={CHAPTERS[3].end} />
-);
+export const Chapter04: React.FC = () => {
+    const frame = useCurrentFrame();
+    const seconds = frame / FPS;
+    const chapter = CHAPTERS[3];
+    const chapterOpacity = opacityForRange(
+        seconds,
+        toTimelineSeconds(chapter.start),
+        toTimelineSeconds(chapter.end),
+    );
+
+    const sceneOpacity = (range: { start: number; end: number }) =>
+        opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
+    const localTime = (start: number) => seconds - toTimelineSeconds(start);
+
+    return (
+        <div
+            style={{
+                position: "absolute",
+                inset: 0,
+                width: BRAND.stageWidth,
+                height: BRAND.stageHeight,
+                overflow: "hidden",
+                background: BRAND.background,
+                color: BRAND.text,
+                opacity: chapterOpacity,
+                fontFamily: BRAND.fontArabic,
+                direction: "rtl",
+                pointerEvents: "none",
+            }}
+        >
+            <div
+                style={{
+                    position: "absolute",
+                    left: 360,
+                    top: 100,
+                    width: 560,
+                    height: 560,
+                    borderRadius: "50%",
+                    background: `radial-gradient(circle, ${BRAND.accent}0D, transparent 68%)`,
+                }}
+            />
+            <div
+                style={{
+                    position: "absolute",
+                    inset: 0,
+                    opacity: 0.16,
+                    backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`,
+                    backgroundSize: "28px 28px",
+                }}
+            />
+            <div style={{ position: "absolute", top: 42, left: 100, right: 100, textAlign: "center" }}>
+                <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>
+                    CHAPTER 04 · ADAPTIVE STREAMING
+                </div>
+                <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>
+                    إزاي الفيديو يفضل شغال رغم تغيّر سرعة الإنترنت؟
+                </div>
+                <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "11px auto 0" }} />
+            </div>
+
+            <BufferProblemScene
+                opacity={sceneOpacity(CHAPTER_04_SCENES.bufferProblem)}
+                localSeconds={localTime(CHAPTER_04_SCENES.bufferProblem.start)}
+            />
+            <SegmentedVideoScene
+                opacity={sceneOpacity(CHAPTER_04_SCENES.segments)}
+                localSeconds={localTime(CHAPTER_04_SCENES.segments.start)}
+            />
+            <AdaptiveDecisionScene
+                opacity={sceneOpacity(CHAPTER_04_SCENES.adaptiveDecision)}
+                localSeconds={localTime(CHAPTER_04_SCENES.adaptiveDecision.start)}
+            />
+            <QualitySwitchScene
+                opacity={sceneOpacity(CHAPTER_04_SCENES.qualitySwitch)}
+                localSeconds={localTime(CHAPTER_04_SCENES.qualitySwitch.start)}
+            />
+        </div>
+    );
+};
