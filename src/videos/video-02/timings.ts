@@ -17,6 +17,15 @@ export const CHAPTERS = [
     { id: "recap", start: 432, end: 478, label: "الخلاصة والرحلة الكاملة" },
 ] as const;
 
+export const OPENING_SCENES = {
+    upload: { start: 0, end: 4 },
+    viewers: { start: 4, end: 7 },
+    world: { start: 7, end: 16 },
+    question: { start: 16, end: 25 },
+    reveal: { start: 25, end: 28 },
+    journey: { start: 28, end: 39 },
+} as const;
+
 export const CHAPTER_03_PHASES = [
     { start: 112, end: 147 },
     { start: 147, end: 241 },
