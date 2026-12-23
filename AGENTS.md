@@ -1,6 +1,6 @@
-# فتوح والعشري — دستور العمل لوكلاء الذكاء الاصطناعي
+# Vedok — دستور العمل لوكلاء الذكاء الاصطناعي
 
-**Orientation (English):** This repo produces the "فتوح والعشري" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production: you analyse the script yourself, generate the narration with the voice Charon, decide every scene and every motion, and deliver the rendered video without asking the owner anything. The only two questions you may ever ask are listed under «الأسئلة المسموح بها». The videos already in the repo are the minimum quality bar, not the ceiling. Read `README.md`, `docs/SCRIPT_TO_TIMING.md`, `docs/VOICE.md`, `LAYOUT.md` and `DEFINITION_OF_DONE.md` before you start.
+**Orientation (English):** This repo produces the "Vedok" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production: you analyse the script yourself, generate the narration with the voice Charon, decide every scene and every motion, and deliver the rendered video without asking the owner anything. The only two questions you may ever ask are listed under «الأسئلة المسموح بها». The videos already in the repo are the minimum quality bar, not the ceiling. Read `README.md`, `docs/SCRIPT_TO_TIMING.md`, `docs/VOICE.md`, `LAYOUT.md` and `DEFINITION_OF_DONE.md` before you start.
 
 ## الوضع الافتراضي: إنتاج مستقل من سكريبت فقط
 
