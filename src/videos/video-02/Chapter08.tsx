@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BRAND } from "../../brand/tokens";
-import { CHAPTERS, CHAPTER_08_SCENES, FPS, toTimelineSeconds } from "./timings";
+import { CHAPTERS, CHAPTER_08_SCENES, FPS, toSourceTimelineSeconds, toTimelineSeconds } from "./timings";
 import { UploadProcessingRecapScene } from "./Chapter08/UploadProcessingRecapScene";
 import { DistributedDeliveryRecapScene } from "./Chapter08/DistributedDeliveryRecapScene";
 import { AdaptivePlaybackRecapScene } from "./Chapter08/AdaptivePlaybackRecapScene";
@@ -25,7 +25,7 @@ export const Chapter08: React.FC = () => {
   const chapterOpacity = opacityForRange(seconds, toTimelineSeconds(chapter.start), toTimelineSeconds(chapter.end));
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
-  const localTime = (start: number) => seconds - toTimelineSeconds(start);
+  const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
 
   return (
     <div style={{
