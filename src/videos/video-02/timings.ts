@@ -1,0 +1,25 @@
+export const FPS = 30;
+export const SOURCE_TIMELINE_END_SECONDS = 478;
+export const AUDIO_DURATION_SECONDS = 594.552;
+export const DURATION_IN_FRAMES = Math.ceil(AUDIO_DURATION_SECONDS * FPS);
+
+export const toTimelineSeconds = (sourceSeconds: number) =>
+    (sourceSeconds / SOURCE_TIMELINE_END_SECONDS) * AUDIO_DURATION_SECONDS;
+
+export const CHAPTERS = [
+    { id: "opening", start: 0, end: 39, label: "المقدمة وسؤال كيف يعمل يوتيوب؟" },
+    { id: "processing", start: 39, end: 112, label: "معالجة الفيديو وVideo Codecs" },
+    { id: "distribution", start: 112, end: 241, label: "الأنظمة الموزعة وCDN وGGC" },
+    { id: "streaming", start: 241, end: 282, label: "البث التكيفي للجودة" },
+    { id: "balancing", start: 282, end: 324, label: "موازنة الحمل" },
+    { id: "reliability", start: 324, end: 384, label: "الاعتمادية والتعامل مع الأعطال" },
+    { id: "scaling", start: 384, end: 432, label: "قابلية التوسع" },
+    { id: "recap", start: 432, end: 478, label: "الخلاصة والرحلة الكاملة" },
+] as const;
+
+export const CHAPTER_03_PHASES = [
+    { start: 112, end: 147 },
+    { start: 147, end: 241 },
+] as const;
+
+export type ChapterId = (typeof CHAPTERS)[number]["id"];

@@ -1,54 +1,28 @@
-# Remotion video
+# فيديوهات فتوح والعشري
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+## شكل كل فيديو
 
-Welcome to your Remotion project!
+الفيديوهات تستخدم الهوية المشتركة في `src/brand`:
 
-## Commands
+- خلفية داكنة بنمط النقاط، وخط Cairo، ومسرح واحد.
+- عنوان أعلى اليمين وcaption أسفل الشاشة.
+- لا يوجد progress bar.
+- ألوان القناة وحركة العناصر ثابتة بين الفيديوهات.
 
-**Install Dependencies**
+## إنشاء فيديو أو إكماله
 
-```console
-npm i --loglevel=error
-```
+1. أنشئ مجلدًا جديدًا مثل `src/videos/video-02`.
+2. انسخ بنية الفيديو الحالية، ثم ضع النصوص والعناوين في `script.ts` والتوقيتات والمدة في `timings.ts`.
+3. استخدم `BrandedVideo` ومكونات `src/brand` بدل إعادة بناء الخلفية أو الخط أو caption.
+4. ابدأ من `src/videos/video-01/TestVideo.tsx` كمرجع للحركة والتكوين. غيّر محتوى `script.ts` و`timings.ts` فقط عندما تلائم الرسومات الموجودة النص الجديد. إذا احتاج النص تصويرًا بصريًا مختلفًا، أضف عناصره مع الإبقاء على الهوية نفسها.
+5. سجّل الفيديو في `src/Root.tsx`.
 
-**Start Preview**
+## أوامر المشروع
 
 ```console
 npm run dev
+npm run lint
+npm run build
 ```
 
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+لا تنفّذ render إلا عند طلب تصدير الفيديو صراحةً.

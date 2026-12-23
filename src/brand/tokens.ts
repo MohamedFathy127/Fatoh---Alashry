@@ -1,0 +1,15 @@
+export const BRAND = {
+    background: "#0E0E11",
+    surface: "#18181D",
+    border: "#2E2E37",
+    pattern: "#24242B",
+    text: "#E8E4DC",
+    muted: "#9A958C",
+    accent: "#E5242F",
+    success: "#10B981",
+    warning: "#F59E0B",
+    fontArabic: "Cairo, Tahoma, sans-serif",
+    fontMono: "'IBM Plex Mono', monospace",
+    stageWidth: 1280,
+    stageHeight: 720,
+} as const;
