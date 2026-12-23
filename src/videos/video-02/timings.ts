@@ -33,9 +33,12 @@ export const CHAPTER_02_SCENES = {
     outputs: { start: 102, end: 112 },
 } as const;
 
-export const CHAPTER_03_PHASES = [
-    { start: 112, end: 147 },
-    { start: 147, end: 241 },
-] as const;
+export const CHAPTER_03_SCENES = {
+    bottleneck: { start: 112, end: 147 },
+    distributed: { start: 147, end: 164 },
+    cdn: { start: 164, end: 193 },
+    ggc: { start: 193, end: 219 },
+    cacheDecision: { start: 219, end: 241 },
+} as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
