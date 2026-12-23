@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { CountryCard, SceneArrow, SceneLabel, VideoGlyph, sceneProgress } from "./Shared";
+import { CountryCard, SceneArrow, VideoGlyph, sceneProgress } from "./Shared";
 
 export const WorldScene: React.FC<{ opacity: number; localSeconds: number }> = ({
   opacity,
@@ -34,7 +34,6 @@ export const WorldScene: React.FC<{ opacity: number; localSeconds: number }> = (
           </div>
         ))}
       </div>
-      <SceneLabel>{""}</SceneLabel>
     </div>
   );
 };
