@@ -62,4 +62,13 @@ export const CHAPTER_06_SCENES = {
     reliabilityEngineering: { start: 368, end: 384 },
 } as const;
 
+export const CHAPTER_08_SCENES = {
+    uploadProcessing: { start: 432, end: 441 },
+    distributedDelivery: { start: 441, end: 446 },
+    adaptivePlayback: { start: 446, end: 449 },
+    resilience: { start: 449, end: 457 },
+    notFailureProof: { start: 457, end: 468 },
+    finalSystemReveal: { start: 468, end: 478 },
+} as const;
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
