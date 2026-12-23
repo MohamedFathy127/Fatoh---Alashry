@@ -38,11 +38,6 @@ export const Chapter01: React.FC = () => {
   });
   const chapterExit = interpolate(seconds, [chapterEnd - 0.35, chapterEnd], [1, 0], clamp);
 
-  const headingOpacity = Math.max(
-    opacityForRange(seconds, chapterStart, chapterEnd),
-    0,
-  );
-
   const sceneOpacity = (range: { start: number; end: number }) =>
     opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
 
@@ -84,16 +79,6 @@ export const Chapter01: React.FC = () => {
           pointerEvents: "none",
         }}
       />
-
-      <div style={{ position: "absolute", top: 54, left: 100, right: 100, textAlign: "center", opacity: headingOpacity }}>
-        <div style={{ color: BRAND.accent, fontSize: 15, fontWeight: 800, marginBottom: 8 }}>
-          فيديو واحد · ملايين المشاهدين
-        </div>
-        <div style={{ color: BRAND.text, fontSize: 35, fontWeight: 900 }}>
-          إزاي يوتيوب بيخدم كل الناس دي؟
-        </div>
-        <div style={{ width: 74, height: 3, borderRadius: 99, background: BRAND.accent, margin: "14px auto 0" }} />
-      </div>
 
       <UploadScene opacity={sceneOpacity(OPENING_SCENES.upload)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.upload.start)} />
       <ViewersCounterScene opacity={sceneOpacity(OPENING_SCENES.viewers)} localSeconds={seconds - toTimelineSeconds(OPENING_SCENES.viewers.start)} />

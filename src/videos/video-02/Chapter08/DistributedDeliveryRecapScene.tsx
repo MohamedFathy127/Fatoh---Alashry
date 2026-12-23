@@ -7,7 +7,6 @@ export const DistributedDeliveryRecapScene: React.FC<{ opacity: number; localSec
   const copies = sceneProgress(localSeconds, 1.4, 3.2);
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 145, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>THE JOURNEY · 02</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>المحتوى بيتوزع ويتقرب من المشاهد</div>
     </div>
     <SceneCard x={490} y={275} width={300} height={130} accent opacity={origin}>

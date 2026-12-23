@@ -64,16 +64,6 @@ export const Chapter05: React.FC = () => {
                 backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`,
                 backgroundSize: "28px 28px",
             }} />
-            <div style={{ position: "absolute", top: 42, left: 100, right: 100, textAlign: "center" }}>
-                <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>
-                    CHAPTER 05 · LOAD BALANCING
-                </div>
-                <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>
-                    إزاي الطلبات تتوزع من غير ما سيرفر واحد يتخنق؟
-                </div>
-                <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "11px auto 0" }} />
-            </div>
-
             <RestaurantQueueScene
                 opacity={sceneOpacity(CHAPTER_05_SCENES.restaurantQueue)}
                 localSeconds={localTime(CHAPTER_05_SCENES.restaurantQueue.start)}

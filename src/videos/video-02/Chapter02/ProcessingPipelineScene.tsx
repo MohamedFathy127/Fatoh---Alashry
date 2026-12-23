@@ -13,7 +13,6 @@ export const ProcessingPipelineScene: React.FC<{ opacity: number; localSeconds: 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 154, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>VIDEO PROCESSING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>الفيديو بيدخل مرحلة التجهيز</div>
       </div>
 

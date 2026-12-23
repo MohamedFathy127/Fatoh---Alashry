@@ -9,7 +9,6 @@ export const DistributionFactorsScene: React.FC<{ opacity: number; localSeconds:
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 132, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>HOW IS TRAFFIC DISTRIBUTED?</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>التوزيع ممكن يراعي أكتر من عامل</div>
       </div>
       <SceneCard x={100} y={285} width={320} height={205} opacity={load}>

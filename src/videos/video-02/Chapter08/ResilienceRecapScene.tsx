@@ -7,7 +7,6 @@ export const ResilienceRecapScene: React.FC<{ opacity: number; localSeconds: num
   const items = sceneProgress(localSeconds, 2.8, 5.5);
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 140, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>THE JOURNEY · 04</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>وفي الخلفية.. المنظومة بتحمي نفسها وتكبر</div>
     </div>
     <div style={{ position: "absolute", left: 170, top: 305, display: "flex", alignItems: "center", gap: 18, opacity: flow }}>

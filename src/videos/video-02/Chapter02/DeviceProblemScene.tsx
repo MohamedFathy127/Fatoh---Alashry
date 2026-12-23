@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, VideoGlyph, sceneProgress } from "../Chapter01/Shared";
+import { SceneCard, VideoGlyph, sceneProgress } from "../Chapter01/Shared";
 
 const DEVICES = [
   { label: "شاشة 4K", spec: "HIGH RESOLUTION", note: "جودة عالية", width: 92 },
@@ -18,7 +18,6 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 152, textAlign: "center" }}>
-        <SceneLabel>ONE SOURCE · DIFFERENT DEVICES</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 28, fontWeight: 900 }}>مش كل الناس بتتفرج بنفس الطريقة</div>
       </div>
 

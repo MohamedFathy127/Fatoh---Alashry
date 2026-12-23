@@ -8,7 +8,6 @@ export const GgcCacheScene: React.FC<{ opacity: number; localSeconds: number }> 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 130, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>GOOGLE GLOBAL CACHE · GGC</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>الكاش ممكن يكون جوه شبكة مزود الإنترنت</div>
       </div>
       <SceneCard x={850} y={280} width={260} height={145}>

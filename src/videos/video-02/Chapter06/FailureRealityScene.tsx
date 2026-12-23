@@ -9,7 +9,6 @@ export const FailureRealityScene: React.FC<{ opacity: number; localSeconds: numb
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 135, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>NO SYSTEM IS FAILURE-PROOF</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>حتى الأنظمة الكبيرة ممكن تتعطل</div>
       </div>
       <SceneCard x={430} y={260} width={420} height={180} accent opacity={system}>

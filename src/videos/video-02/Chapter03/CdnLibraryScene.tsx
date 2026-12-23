@@ -8,7 +8,6 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 130, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>CONTENT DELIVERY NETWORK · CDN</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>بدل ما كل الناس تروح للمكتبة الرئيسية</div>
       </div>
       <SceneCard x={505} y={250} width={270} height={132} accent>

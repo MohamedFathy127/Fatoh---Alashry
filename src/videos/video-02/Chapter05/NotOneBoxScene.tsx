@@ -9,7 +9,6 @@ export const NotOneBoxScene: React.FC<{ opacity: number; localSeconds: number }>
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 128, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>A DISTRIBUTED FUNCTION</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>مش لازم يكون جهاز واحد في مكان واحد</div>
       </div>
       <SceneCard x={790} y={295} width={300} height={100} accent opacity={first}>

@@ -8,7 +8,6 @@ export const BufferProblemScene: React.FC<{ opacity: number; localSeconds: numbe
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 145, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>THE CONNECTION KEEPS CHANGING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>الإنترنت مش سرعته ثابتة طول الوقت</div>
       </div>
       <SceneCard x={390} y={265} width={500} height={190} accent>

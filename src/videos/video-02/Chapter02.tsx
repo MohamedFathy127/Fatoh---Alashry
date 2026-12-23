@@ -69,25 +69,6 @@ export const Chapter02: React.FC = () => {
                 }}
             />
 
-            <div
-                style={{
-                    position: "absolute",
-                    top: 48,
-                    left: 100,
-                    right: 100,
-                    textAlign: "center",
-                    opacity: chapterOpacity,
-                }}
-            >
-                <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>
-                    CHAPTER 02 · PROCESSING
-                </div>
-                <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>
-                    من ملف واحد.. لتجهيز يناسب كل مشاهدة
-                </div>
-                <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "12px auto 0" }} />
-            </div>
-
             <DeviceProblemScene
                 opacity={sceneOpacity(CHAPTER_02_SCENES.deviceProblem)}
                 localSeconds={localTime(CHAPTER_02_SCENES.deviceProblem.start)}

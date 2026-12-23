@@ -7,7 +7,6 @@ export const NotFailureProofScene: React.FC<{ opacity: number; localSeconds: num
   const insight = sceneProgress(localSeconds, 2, 5.5);
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 150, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>REAL-WORLD RELIABILITY</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 33, fontWeight: 900 }}>هل يوتيوب مستحيل يقع؟ لأ.</div>
     </div>
     <SceneCard x={390} y={280} width={500} height={165} accent opacity={warning}>

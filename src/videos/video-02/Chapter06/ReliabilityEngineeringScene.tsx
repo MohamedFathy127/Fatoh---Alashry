@@ -10,7 +10,6 @@ export const ReliabilityEngineeringScene: React.FC<{ opacity: number; localSecon
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 125, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>SITE RELIABILITY ENGINEERING · SRE</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>الاعتمادية شغل مستمر.. مش إعداد مرة واحدة</div>
       </div>
       <SceneCard x={850} y={300} width={250} height={145} accent opacity={monitor}>

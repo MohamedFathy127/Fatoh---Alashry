@@ -8,7 +8,6 @@ export const RestaurantExpansionScene: React.FC<{ opacity: number; localSeconds:
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 145, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>SCALABILITY</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>بدل ما نضغط على مطبخ واحد.. نفتح مطابخ إضافية</div>
       </div>
       <SceneCard x={730} y={285} width={300} height={170} accent opacity={first}>

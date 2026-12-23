@@ -18,6 +18,7 @@ export const Video: React.FC = () => {
             <BrandedVideo
                 title={SCRIPT.title}
                 caption={SCRIPT.beats[activeBeatIndex].caption}
+                showTitle={false}
             >
                 <ChapterPlaylist />
             </BrandedVideo>

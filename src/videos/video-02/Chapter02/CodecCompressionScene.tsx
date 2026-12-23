@@ -15,7 +15,6 @@ export const CodecCompressionScene: React.FC<{ opacity: number; localSeconds: nu
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 128, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>VIDEO CODEC</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 29, fontWeight: 900 }}>الكوديك بينظم تمثيل بيانات الفيديو</div>
         <div style={{ color: BRAND.muted, fontSize: 15, marginTop: 8 }}>تخيل شنطة كبيرة.. بنرتب اللي جواها بكفاءة</div>
       </div>

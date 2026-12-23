@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { SceneCard, sceneProgress } from "../Chapter01/Shared";
 
 const OUTPUTS = [
   { quality: "360p", use: "اتصال محدود", width: 72 },
@@ -19,7 +19,6 @@ export const PreparedOutputsScene: React.FC<{ opacity: number; localSeconds: num
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 142, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>READY FOR DIFFERENT PLAYBACK CONDITIONS</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 29, fontWeight: 900 }}>النتيجة: اختيارات تشغيل متعددة</div>
       </div>
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { sceneProgress } from "../Chapter01/Shared";
 
 export const FinalSystemRevealScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const flow = sceneProgress(localSeconds, 0.2, 3.2);
@@ -9,7 +9,6 @@ export const FinalSystemRevealScene: React.FC<{ opacity: number; localSeconds: n
   const stages = ["UPLOAD","PROCESS","DISTRIBUTE","DELIVER","ADAPT","PROTECT","SCALE"];
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 105, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>THE BIG PICTURE</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>السر مش في قوة سيرفر واحد</div>
     </div>
     <div style={{ position: "absolute", left: 100, right: 100, top: 300, display: "flex", justifyContent: "center", gap: 10, direction: "ltr", opacity: flow }}>

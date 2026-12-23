@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { SceneCard, sceneProgress } from "../Chapter01/Shared";
 
 export const ScalingDisciplineScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const checks = sceneProgress(localSeconds, 0.1, 2.3);
@@ -8,7 +8,6 @@ export const ScalingDisciplineScene: React.FC<{ opacity: number; localSeconds: n
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 150, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>SCALE WITH CONTROL</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>التوسع مش مجرد إضافة سيرفرات</div>
       </div>
       <div style={{ position: "absolute", left: 255, top: 285, display: "flex", gap: 18, opacity: checks }}>

@@ -11,7 +11,6 @@ export const RedundancyFailoverScene: React.FC<{ opacity: number; localSeconds: 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 128, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>REDUNDANCY & FAILOVER</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>لو مورد وقع.. فيه بديل يقدر يكمل</div>
       </div>
       <SceneCard x={830} y={285} width={300} height={135} accent opacity={primary}>

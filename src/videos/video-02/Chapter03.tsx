@@ -68,24 +68,6 @@ export const Chapter03: React.FC = () => {
                     backgroundSize: "28px 28px",
                 }}
             />
-            <div
-                style={{
-                    position: "absolute",
-                    top: 42,
-                    left: 100,
-                    right: 100,
-                    textAlign: "center",
-                }}
-            >
-                <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>
-                    CHAPTER 03 · DISTRIBUTED DELIVERY
-                </div>
-                <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>
-                    إزاي الفيديو يوصل لملايين الناس؟
-                </div>
-                <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "11px auto 0" }} />
-            </div>
-
             <SinglePointBottleneckScene
                 opacity={sceneOpacity(CHAPTER_03_SCENES.bottleneck)}
                 localSeconds={localTime(CHAPTER_03_SCENES.bottleneck.start)}

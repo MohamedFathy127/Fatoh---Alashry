@@ -1,6 +1,6 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { SceneCard, sceneProgress } from "../Chapter01/Shared";
 
 export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const crowd = sceneProgress(localSeconds, 5, 13);
@@ -8,7 +8,6 @@ export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSecond
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 142, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>THE SINGLE-ORIGIN BOTTLENECK</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>كل الطلبات رايحة لنفس المكان؟</div>
       </div>
       <SceneCard x={490} y={260} width={300} height={166} accent>

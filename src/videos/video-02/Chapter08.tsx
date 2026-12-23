@@ -35,11 +35,6 @@ export const Chapter08: React.FC = () => {
     }}>
       <div style={{ position: "absolute", left: 360, top: 100, width: 560, height: 560, borderRadius: "50%", background: `radial-gradient(circle, ${BRAND.accent}0D, transparent 68%)` }} />
       <div style={{ position: "absolute", inset: 0, opacity: 0.16, backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
-      <div style={{ position: "absolute", top: 42, left: 100, right: 100, textAlign: "center" }}>
-        <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>CHAPTER 08 · THE COMPLETE JOURNEY</div>
-        <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>من فيديو واحد.. لمنظومة بتخدم العالم</div>
-        <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "11px auto 0" }} />
-      </div>
       <UploadProcessingRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.uploadProcessing)} localSeconds={localTime(CHAPTER_08_SCENES.uploadProcessing.start)} />
       <DistributedDeliveryRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.distributedDelivery)} localSeconds={localTime(CHAPTER_08_SCENES.distributedDelivery.start)} />
       <AdaptivePlaybackRecapScene opacity={sceneOpacity(CHAPTER_08_SCENES.adaptivePlayback)} localSeconds={localTime(CHAPTER_08_SCENES.adaptivePlayback.start)} />

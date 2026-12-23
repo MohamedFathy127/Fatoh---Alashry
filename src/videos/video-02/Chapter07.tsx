@@ -34,11 +34,6 @@ export const Chapter07: React.FC = () => {
     }}>
       <div style={{ position: "absolute", left: 360, top: 100, width: 560, height: 560, borderRadius: "50%", background: `radial-gradient(circle, ${BRAND.accent}0D, transparent 68%)` }} />
       <div style={{ position: "absolute", inset: 0, opacity: 0.16, backgroundImage: `radial-gradient(${BRAND.pattern} 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
-      <div style={{ position: "absolute", top: 42, left: 100, right: 100, textAlign: "center" }}>
-        <div style={{ color: BRAND.accent, fontSize: 14, fontWeight: 800, marginBottom: 7 }}>CHAPTER 07 · SCALABILITY</div>
-        <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>إزاي النظام يكبر مع زيادة الطلب؟</div>
-        <div style={{ width: 68, height: 3, borderRadius: 99, background: BRAND.accent, margin: "11px auto 0" }} />
-      </div>
       <ScalingQuestionScene opacity={sceneOpacity(CHAPTER_07_SCENES.scalingQuestion)} localSeconds={localTime(CHAPTER_07_SCENES.scalingQuestion.start)} />
       <RestaurantExpansionScene opacity={sceneOpacity(CHAPTER_07_SCENES.restaurantExpansion)} localSeconds={localTime(CHAPTER_07_SCENES.restaurantExpansion.start)} />
       <HorizontalScalingScene opacity={sceneOpacity(CHAPTER_07_SCENES.horizontalScaling)} localSeconds={localTime(CHAPTER_07_SCENES.horizontalScaling.start)} />

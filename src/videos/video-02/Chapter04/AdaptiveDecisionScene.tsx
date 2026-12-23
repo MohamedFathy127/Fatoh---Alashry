@@ -9,7 +9,6 @@ export const AdaptiveDecisionScene: React.FC<{ opacity: number; localSeconds: nu
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 138, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>ADAPTIVE BITRATE STREAMING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>المشغل بيختار الجودة حسب الظروف</div>
       </div>
       <SceneCard x={455} y={255} width={370} height={150} accent opacity={assess}>

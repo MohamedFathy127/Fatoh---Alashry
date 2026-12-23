@@ -7,7 +7,6 @@ export const UploadProcessingRecapScene: React.FC<{ opacity: number; localSecond
   const process = sceneProgress(localSeconds, 2.2, 5.8);
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 145, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>THE JOURNEY · 01</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>كل الرحلة بدأت بفيديو اترفع</div>
     </div>
     <SceneCard x={760} y={290} width={280} height={150} accent opacity={upload}>

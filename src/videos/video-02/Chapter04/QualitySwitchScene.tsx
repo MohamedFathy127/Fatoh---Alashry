@@ -9,7 +9,6 @@ export const QualitySwitchScene: React.FC<{ opacity: number; localSeconds: numbe
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 130, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>QUALITY CAN ADJUST DURING PLAYBACK</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>الجودة ممكن تعلى أو تقل من غير ما نعيد الفيديو</div>
       </div>
       <SceneCard x={350} y={270} width={580} height={210} accent>

@@ -9,7 +9,6 @@ export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 128, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>CACHE HIT / CACHE MISS</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>مش كل فيديو موجود في كل كاش</div>
       </div>
       <SceneCard x={690} y={260} width={390} height={150} accent>

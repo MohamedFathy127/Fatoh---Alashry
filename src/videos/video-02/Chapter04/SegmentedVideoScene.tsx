@@ -8,7 +8,6 @@ export const SegmentedVideoScene: React.FC<{ opacity: number; localSeconds: numb
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 138, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>SEGMENTED STREAMING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>الفيديو بيتبعت على أجزاء صغيرة</div>
       </div>
       <SceneCard x={900} y={300} width={230} height={150}>

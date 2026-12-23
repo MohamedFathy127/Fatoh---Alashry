@@ -9,7 +9,6 @@ export const HorizontalScalingScene: React.FC<{ opacity: number; localSeconds: n
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 135, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>HORIZONTAL SCALING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>نزود عدد الأجهزة اللي بتشارك في الشغل</div>
       </div>
       <SceneCard x={485} y={275} width={310} height={145} opacity={single}>

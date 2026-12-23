@@ -7,7 +7,6 @@ export const AdaptivePlaybackRecapScene: React.FC<{ opacity: number; localSecond
   const quality = sceneProgress(localSeconds, 2.4, 4.5);
   return <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 145, textAlign: "center" }}>
-      <SceneLabel color={BRAND.accent}>THE JOURNEY · 03</SceneLabel>
       <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>الفيديو بيوصلك أجزاء.. والجودة بتتأقلم</div>
     </div>
     <div style={{ position: "absolute", left: 265, top: 315, display: "flex", gap: 12, direction: "ltr", opacity: segments }}>

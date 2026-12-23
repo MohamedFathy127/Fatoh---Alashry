@@ -9,7 +9,6 @@ export const RestaurantQueueScene: React.FC<{ opacity: number; localSeconds: num
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 132, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>THE QUEUE PROBLEM</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>كل الزباين واقفين عند كاشير واحد</div>
       </div>
       <SceneCard x={760} y={285} width={300} height={118} accent opacity={queue}>

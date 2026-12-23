@@ -8,7 +8,6 @@ export const ScalingQuestionScene: React.FC<{ opacity: number; localSeconds: num
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 135, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>THE GROWING DEMAND</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 32, fontWeight: 900 }}>المستخدمين والطلبات بيزيدوا باستمرار</div>
       </div>
       <SceneCard x={350} y={275} width={580} height={190} accent opacity={demand}>

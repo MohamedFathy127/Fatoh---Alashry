@@ -9,7 +9,6 @@ export const LoadBalancerFlowScene: React.FC<{ opacity: number; localSeconds: nu
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 132, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>LOAD BALANCING</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>نوزّع الطلبات بدل ما نكدّسها</div>
       </div>
       <SceneCard x={870} y={320} width={245} height={120} opacity={requests}>

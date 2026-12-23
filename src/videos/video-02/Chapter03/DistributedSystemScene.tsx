@@ -14,7 +14,6 @@ export const DistributedSystemScene: React.FC<{ opacity: number; localSeconds: n
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 140, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>DISTRIBUTED SYSTEMS</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900 }}>بدل مكان واحد.. أجزاء بتشتغل مع بعض</div>
       </div>
       {PARTS.map((part, i) => {

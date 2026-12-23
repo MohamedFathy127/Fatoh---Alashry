@@ -9,7 +9,6 @@ export const GracefulDegradationScene: React.FC<{ opacity: number; localSeconds:
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 128, textAlign: "center" }}>
-        <SceneLabel color={BRAND.accent}>GRACEFUL DEGRADATION</SceneLabel>
         <div style={{ color: BRAND.text, fontSize: 31, fontWeight: 900 }}>مش لازم كل حاجة تشتغل بكامل إمكانياتها</div>
       </div>
       <SceneCard x={710} y={270} width={360} height={205} accent opacity={full}>
