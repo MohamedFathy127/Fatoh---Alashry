@@ -26,6 +26,8 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
+    "render": "remotion render YouTubeInfrastructure out/video-02-youtube-infrastructure.mp4",
+    "still": "remotion still YouTubeInfrastructure out/still.png",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
