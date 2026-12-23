@@ -1,12 +1,12 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { SceneCard, SceneLabel, VideoGlyph, sceneProgress } from "./Shared";
+import { SceneCard, SceneLabel, VideoGlyph } from "./Shared";
 
 export const UploadScene: React.FC<{ opacity: number; localSeconds: number }> = ({
   opacity,
   localSeconds,
 }) => {
-  const packet = sceneProgress(localSeconds, 0.45, 2.8);
+  const packetIndex = Math.floor(localSeconds * 2.2) % 3;
   const pulse = 1 + Math.sin(localSeconds * 3.4) * 0.025;
 
   return (
@@ -31,8 +31,11 @@ export const UploadScene: React.FC<{ opacity: number; localSeconds: number }> = 
             </div>
           </div>
         </div>
-        <div style={{ position: "absolute", left: 28, right: 28, bottom: 24, height: 2, background: BRAND.border, overflow: "hidden" }}>
-          <div style={{ width: `${packet * 100}%`, height: "100%", background: BRAND.accent }} />
+        <div style={{ position: "absolute", left: 30, right: 30, bottom: 24, display: "flex", alignItems: "center", justifyContent: "center", gap: 9 }}>
+          {[0, 1, 2].map((index) => (
+            <span key={index} style={{ width: 7, height: 7, borderRadius: "50%", background: index === packetIndex ? BRAND.accent : BRAND.border, boxShadow: index === packetIndex ? `0 0 12px ${BRAND.accent}` : "none" }} />
+          ))}
+          <span style={{ color: BRAND.muted, fontSize: 12, marginRight: 5 }}>جاهز للمعالجة</span>
         </div>
       </SceneCard>
       <div style={{ position: "absolute", top: 505, left: 0, right: 0, textAlign: "center", color: BRAND.muted, fontSize: 16 }}>
