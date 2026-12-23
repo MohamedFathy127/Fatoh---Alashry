@@ -1,10 +1,11 @@
 export const FPS = 30;
+
+// The approved sentence timestamps are measured on the narration timeline.
 export const SOURCE_TIMELINE_END_SECONDS = 478;
-export const AUDIO_DURATION_SECONDS = 594.552;
+export const AUDIO_DURATION_SECONDS = 478;
 export const DURATION_IN_FRAMES = Math.ceil(AUDIO_DURATION_SECONDS * FPS);
 
-export const toTimelineSeconds = (sourceSeconds: number) =>
-    (sourceSeconds / SOURCE_TIMELINE_END_SECONDS) * AUDIO_DURATION_SECONDS;
+export const toTimelineSeconds = (sourceSeconds: number) => sourceSeconds;
 
 export const CHAPTERS = [
     { id: "opening", start: 0, end: 39, label: "المقدمة وسؤال كيف يعمل يوتيوب؟" },
@@ -16,6 +17,15 @@ export const CHAPTERS = [
     { id: "scaling", start: 384, end: 432, label: "قابلية التوسع" },
     { id: "recap", start: 432, end: 478, label: "الخلاصة والرحلة الكاملة" },
 ] as const;
+
+export const OPENING_SCENES = {
+    upload: { start: 0, end: 4 },
+    viewers: { start: 4, end: 7 },
+    world: { start: 7, end: 16 },
+    question: { start: 16, end: 25 },
+    reveal: { start: 25, end: 28 },
+    journey: { start: 28, end: 39 },
+} as const;
 
 export const CHAPTER_03_PHASES = [
     { start: 112, end: 147 },
