@@ -3,8 +3,15 @@ export const SOURCE_TIMELINE_END_SECONDS = 478;
 export const AUDIO_DURATION_SECONDS = 594.552;
 export const DURATION_IN_FRAMES = Math.ceil(AUDIO_DURATION_SECONDS * FPS);
 
+// Scene and subtitle boundaries are authored on the source-script timeline.
+// Convert those boundaries to the real audio timeline for rendering.
 export const toTimelineSeconds = (sourceSeconds: number) =>
     (sourceSeconds / SOURCE_TIMELINE_END_SECONDS) * AUDIO_DURATION_SECONDS;
+
+// Internal scene animation keyframes are authored in source-script seconds.
+// Convert the current rendered time back before passing local time to a scene.
+export const toSourceTimelineSeconds = (timelineSeconds: number) =>
+    (timelineSeconds / AUDIO_DURATION_SECONDS) * SOURCE_TIMELINE_END_SECONDS;
 
 export const CHAPTERS = [
     { id: "opening", start: 0, end: 39, label: "المقدمة وسؤال كيف يعمل يوتيوب؟" },
