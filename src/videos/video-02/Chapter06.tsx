@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BRAND } from "../../brand/tokens";
-import { CHAPTERS, CHAPTER_06_SCENES, FPS, toTimelineSeconds } from "./timings";
+import { CHAPTERS, CHAPTER_06_SCENES, FPS, toSourceTimelineSeconds, toTimelineSeconds } from "./timings";
 import { FailureRealityScene } from "./Chapter06/FailureRealityScene";
 import { RedundancyFailoverScene } from "./Chapter06/RedundancyFailoverScene";
 import { GracefulDegradationScene } from "./Chapter06/GracefulDegradationScene";
@@ -30,7 +30,7 @@ export const Chapter06: React.FC = () => {
     );
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
-    const localTime = (start: number) => seconds - toTimelineSeconds(start);
+    const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
 
     return (
         <div
