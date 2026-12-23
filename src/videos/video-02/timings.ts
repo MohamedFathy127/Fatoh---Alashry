@@ -41,4 +41,11 @@ export const CHAPTER_03_SCENES = {
     cacheDecision: { start: 219, end: 241 },
 } as const;
 
+export const CHAPTER_04_SCENES = {
+    bufferProblem: { start: 242, end: 251 },
+    segments: { start: 251, end: 263 },
+    adaptiveDecision: { start: 263, end: 273 },
+    qualitySwitch: { start: 273, end: 282 },
+} as const;
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
