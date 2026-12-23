@@ -47,7 +47,7 @@ const TIMELINE_ANCHORS = [
     [449, 562],
     [457, 568],
     [468, 580],
-    [478, 595],
+    [478, 594.552],
 ] as const;
 
 const interpolateAnchors = (

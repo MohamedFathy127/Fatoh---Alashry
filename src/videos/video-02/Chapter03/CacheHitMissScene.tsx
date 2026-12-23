@@ -3,6 +3,11 @@ import { BRAND } from "../../../brand/tokens";
 import { FlowPath, MotionLayer, StageSvg, enterStyle, prog } from "../Chapter01/Motion";
 import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
 
+const OUTCOMES = [
+  { label: "جاي من مصدر أبعد", color: BRAND.warning, x: 255, progress: (s: number) => sceneProgress(s, 9, 16) },
+  { label: "رد أسرع من الكاش", color: BRAND.success, x: 745, progress: (s: number) => sceneProgress(s, 2, 8) },
+];
+
 export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const hit = sceneProgress(localSeconds, 2, 8);
   const miss = sceneProgress(localSeconds, 9, 16);
@@ -20,12 +25,12 @@ export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number
         dx={26}
         dy={10}
         scaleFrom={0.93}
-        origin={{ x: 885, y: 335 }}
+        origin={{ x: 885, y: 302 }}
       >
-        <SceneCard x={690} y={260} width={390} height={150} accent>
+        <SceneCard x={690} y={222} width={390} height={160} accent>
           <SceneLabel color={BRAND.success}>POPULAR CONTENT</SceneLabel>
           <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center" }}>فيديو مشهور</div>
-          <div style={{ color: BRAND.success, fontSize: 17, fontWeight: 800, textAlign: "center", marginTop: 12, ...enterStyle(hit, { dy: 10 }) }}>موجود في الكاش المناسب</div>
+          <div style={{ color: BRAND.success, fontSize: 17, fontWeight: 800, textAlign: "center", marginTop: 9, ...enterStyle(hit, { dy: 10 }) }}>موجود في الكاش المناسب</div>
         </SceneCard>
       </MotionLayer>
 
@@ -34,21 +39,21 @@ export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number
         dx={-26}
         dy={10}
         scaleFrom={0.93}
-        origin={{ x: 395, y: 335 }}
+        origin={{ x: 395, y: 302 }}
       >
-        <SceneCard x={200} y={260} width={390} height={150}>
+        <SceneCard x={200} y={222} width={390} height={160}>
           <SceneLabel color={BRAND.warning}>LESS REQUESTED / NEW</SceneLabel>
           <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center" }}>فيديو جديد أو نادر</div>
-          <div style={{ color: BRAND.warning, fontSize: 17, fontWeight: 800, textAlign: "center", marginTop: 12, ...enterStyle(miss, { dy: 10 }) }}>ممكن ييجي من مكان تاني</div>
+          <div style={{ color: BRAND.warning, fontSize: 17, fontWeight: 800, textAlign: "center", marginTop: 9, ...enterStyle(miss, { dy: 10 }) }}>ممكن ييجي من مكان تاني</div>
         </SceneCard>
       </MotionLayer>
 
       <StageSvg>
         <FlowPath
           x1={885}
-          y1={420}
+          y1={388}
           x2={885}
-          y2={505}
+          y2={431}
           curve={0}
           color={BRAND.success}
           progress={hit}
@@ -58,9 +63,9 @@ export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number
         />
         <FlowPath
           x1={395}
-          y1={420}
+          y1={388}
           x2={395}
-          y2={505}
+          y2={431}
           curve={0}
           color={BRAND.warning}
           progress={miss}
@@ -70,16 +75,40 @@ export const CacheHitMissScene: React.FC<{ opacity: number; localSeconds: number
         />
       </StageSvg>
 
-      <div style={{ position: "absolute", left: 200, right: 200, top: 525, textAlign: "center", ...enterStyle(note, { dy: 14 }) }}>
+      {OUTCOMES.map((item) => (
+        <div
+          key={item.label}
+          style={{
+            position: "absolute",
+            left: item.x,
+            top: 438,
+            width: 280,
+            height: 46,
+            borderRadius: 14,
+            border: `1px solid ${item.color}70`,
+            background: `${item.color}12`,
+            display: "grid",
+            placeItems: "center",
+            color: item.color,
+            fontSize: 15,
+            fontWeight: 800,
+            ...enterStyle(item.progress(localSeconds), { dy: 10, scaleFrom: 0.94 }),
+          }}
+        >
+          {item.label}
+        </div>
+      ))}
+
+      <div style={{ position: "absolute", left: 200, right: 200, top: 494, textAlign: "center", ...enterStyle(note, { dy: 14 }) }}>
         <div style={{ color: BRAND.text, fontSize: 19, fontWeight: 800 }}>اختيار مكان التقديم مش جغرافيًا وبس</div>
-        <div style={{ color: BRAND.muted, fontSize: 15, marginTop: 8 }}>الطلب · الأداء · التوافر · السعة المتاحة</div>
+        <div style={{ color: BRAND.muted, fontSize: 15, marginTop: 5 }}>الطلب · الأداء · التوافر · السعة المتاحة</div>
       </div>
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          top: 635,
+          top: 568,
           textAlign: "center",
           color: BRAND.accent,
           fontSize: 17,

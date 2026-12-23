@@ -84,9 +84,9 @@ export const GgcCacheScene: React.FC<{ opacity: number; localSeconds: number }> 
         progress={metric}
         dy={20}
         scaleFrom={0.92}
-        origin={{ x: 640, y: 552 }}
+        origin={{ x: 640, y: 518 }}
       >
-        <SceneCard x={390} y={500} width={500} height={105} accent>
+        <SceneCard x={390} y={448} width={500} height={140} accent>
           <div
             style={{
               color: BRAND.success,
@@ -94,6 +94,7 @@ export const GgcCacheScene: React.FC<{ opacity: number; localSeconds: number }> 
               fontSize: 27,
               fontWeight: 800,
               textAlign: "center",
+              direction: "ltr",
               transform: `scale(${breathe(localSeconds, 2.2, 0.02)})`,
               textShadow: `0 0 14px ${BRAND.success}45`,
             }}

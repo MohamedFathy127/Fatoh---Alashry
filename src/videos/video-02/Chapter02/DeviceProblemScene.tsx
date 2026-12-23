@@ -20,7 +20,7 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 152, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 134, textAlign: "center" }}>
         <div style={{ color: BRAND.text, fontSize: 28, fontWeight: 900, ...enterStyle(titleIn, { dy: -14 }) }}>مش كل الناس بتتفرج بنفس الطريقة</div>
       </div>
 
@@ -28,9 +28,9 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
         progress={cardIn}
         dy={20}
         scaleFrom={0.93}
-        origin={{ x: 640, y: 345 }}
+        origin={{ x: 640, y: 305 }}
       >
-        <SceneCard x={525} y={270} width={230} height={150} accent>
+        <SceneCard x={525} y={230} width={230} height={150} accent>
           <div style={{ display: "flex", justifyContent: "center", transform: `scale(${breathe(localSeconds, 2.6, 0.035)})` }}><VideoGlyph size={58} /></div>
           <div style={{ color: BRAND.text, fontSize: 21, fontWeight: 900, textAlign: "center", marginTop: 10 }}>ملف 4K كبير</div>
           <div style={{ color: BRAND.muted, fontFamily: BRAND.fontMono, fontSize: 11, textAlign: "center", marginTop: 7, direction: "ltr" }}>ONE ORIGINAL FILE</div>
@@ -42,9 +42,9 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
           <FlowPath
             key={device.spec}
             x1={640}
-            y1={426}
+            y1={386}
             x2={240 + index * 400}
-            y2={478}
+            y2={418}
             curve={index === 1 ? 0 : -16}
             progress={sceneProgress(localSeconds, 1.05 + index * 0.25, 2.0 + index * 0.25)}
             seconds={localSeconds}
@@ -54,7 +54,7 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
         ))}
       </StageSvg>
 
-      <div style={{ position: "absolute", left: 105, right: 105, top: 474, display: "flex", justifyContent: "space-between", gap: 16 }}>
+      <div style={{ position: "absolute", left: 105, right: 105, top: 414, display: "flex", justifyContent: "space-between", gap: 16 }}>
         {DEVICES.map((device, index) => {
           const visible = sceneProgress(localSeconds, 3 + index * 1.2, 4.4 + index * 1.2);
           const eased = easeOutCubic(visible);
@@ -68,12 +68,12 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
                 textAlign: "center",
               }}
             >
-              <div style={{ width: 100, height: 52, border: `2px solid ${BRAND.border}`, borderRadius: 12, margin: "0 auto 10px", display: "grid", placeItems: "center", background: BRAND.surface }}>
+              <div style={{ width: 100, height: 48, border: `2px solid ${BRAND.border}`, borderRadius: 12, margin: "0 auto 8px", display: "grid", placeItems: "center", background: BRAND.surface }}>
                 <div style={{ width: device.width * eased, height: 5, borderRadius: 9, background: BRAND.accent }} />
               </div>
               <div style={{ color: BRAND.text, fontSize: 19, fontWeight: 900 }}>{device.label}</div>
-              <div style={{ color: BRAND.muted, fontFamily: BRAND.fontMono, fontSize: 10, marginTop: 5, direction: "ltr" }}>{device.spec}</div>
-              <div style={{ color: BRAND.muted, fontSize: 13, marginTop: 5 }}>{device.note}</div>
+              <div style={{ color: BRAND.muted, fontFamily: BRAND.fontMono, fontSize: 10, marginTop: 4, direction: "ltr" }}>{device.spec}</div>
+              <div style={{ color: BRAND.muted, fontSize: 13, marginTop: 4 }}>{device.note}</div>
             </div>
           );
         })}
@@ -82,7 +82,7 @@ export const DeviceProblemScene: React.FC<{ opacity: number; localSeconds: numbe
       <div
         style={{
           position: "absolute",
-          top: 630,
+          top: 560,
           left: 0,
           right: 0,
           textAlign: "center",

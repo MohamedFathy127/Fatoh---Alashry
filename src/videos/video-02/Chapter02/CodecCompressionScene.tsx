@@ -3,7 +3,7 @@ import { BRAND } from "../../../brand/tokens";
 import { MotionLayer, clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
 import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
 
-const BEFORE = Array.from({ length: 18 }, (_, i) => i);
+const BEFORE = Array.from({ length: 14 }, (_, i) => i);
 const AFTER = Array.from({ length: 9 }, (_, i) => i);
 
 export const CodecCompressionScene: React.FC<{ opacity: number; localSeconds: number }> = ({
@@ -102,7 +102,7 @@ export const CodecCompressionScene: React.FC<{ opacity: number; localSeconds: nu
         </SceneCard>
       </MotionLayer>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", justifyContent: "center", gap: 14, opacity: clamp01(chips) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 496, display: "flex", justifyContent: "center", gap: 14, opacity: clamp01(chips) }}>
         {["H.264", "VP9", "AV1"].map((codec, index) => {
           const chipIn = prog(localSeconds, 12 + index * 0.16, 12.5 + index * 0.16);
           return (
@@ -126,7 +126,7 @@ export const CodecCompressionScene: React.FC<{ opacity: number; localSeconds: nu
           );
         })}
       </div>
-      <div style={{ position: "absolute", left: 120, right: 120, top: 600, textAlign: "center", color: BRAND.muted, fontSize: 14, ...enterStyle(chips, { dy: 10 }) }}>
+      <div style={{ position: "absolute", left: 120, right: 120, top: 562, textAlign: "center", color: BRAND.muted, fontSize: 14, ...enterStyle(chips, { dy: 10 }) }}>
         أمثلة على تقنيات ترميز الفيديو — والاختيار بيختلف حسب الحالة
       </div>
     </div>

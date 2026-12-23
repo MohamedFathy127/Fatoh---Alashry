@@ -18,12 +18,12 @@ export const HorizontalScalingScene: React.FC<{ opacity: number; localSeconds: n
         progress={single}
         dy={18}
         scaleFrom={0.92}
-        origin={{ x: 640, y: 347.5 }}
+        origin={{ x: 640, y: 348 }}
       >
-        <SceneCard x={485} y={275} width={310} height={145}>
+        <SceneCard x={485} y={258} width={310} height={180}>
           <SceneLabel>BEFORE</SceneLabel>
-          <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 20 }}>سيرفر واحد</div>
-          <div style={{ color: BRAND.warning, textAlign: "center", marginTop: 10 }}>حمل مركز</div>
+          <div style={{ color: BRAND.text, fontSize: 25, fontWeight: 900, textAlign: "center", marginTop: 16 }}>سيرفر واحد</div>
+          <div style={{ color: BRAND.warning, textAlign: "center", marginTop: 8 }}>حمل مركز</div>
         </SceneCard>
       </MotionLayer>
 

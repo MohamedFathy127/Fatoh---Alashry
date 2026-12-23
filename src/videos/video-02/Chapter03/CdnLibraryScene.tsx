@@ -17,7 +17,7 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 130, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
         <div style={{ color: BRAND.text, fontSize: 30, fontWeight: 900, ...enterStyle(titleIn, { dy: -14 }) }}>بدل ما كل الناس تروح للمكتبة الرئيسية</div>
       </div>
 
@@ -25,9 +25,9 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
         progress={originIn}
         dy={-18}
         scaleFrom={0.92}
-        origin={{ x: 640, y: 316 }}
+        origin={{ x: 640, y: 263 }}
       >
-        <SceneCard x={505} y={250} width={270} height={132} accent>
+        <SceneCard x={505} y={194} width={270} height={138} accent>
           <SceneLabel>ORIGIN</SceneLabel>
           <div style={{ color: BRAND.text, fontSize: 24, fontWeight: 900, textAlign: "center" }}>المكتبة الرئيسية</div>
           <div style={{ color: BRAND.muted, fontSize: 14, textAlign: "center", marginTop: 7 }}>المصدر الأساسي للمحتوى</div>
@@ -39,9 +39,9 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
           <FlowPath
             key={item.tag + i}
             x1={640}
-            y1={385}
+            y1={338}
             x2={item.x + 140}
-            y2={490}
+            y2={414}
             curve={i === 1 ? 0 : -22}
             progress={sceneProgress(localSeconds, 4.6 + i * 0.3, 7.2 + i * 0.3)}
             seconds={localSeconds}
@@ -60,9 +60,9 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
             progress={enter}
             dy={22}
             scaleFrom={0.9}
-            origin={{ x: item.x + 140, y: 556 }}
+            origin={{ x: item.x + 140, y: 495 }}
           >
-            <SceneCard x={item.x} y={500} width={280} height={112}>
+            <SceneCard x={item.x} y={422} width={280} height={146}>
               <SceneLabel>{item.tag}</SceneLabel>
               <div style={{ color: BRAND.text, fontSize: 21, fontWeight: 900, textAlign: "center" }}>{item.label}</div>
               <div style={{ color: BRAND.success, fontSize: 13, textAlign: "center", marginTop: 7, opacity: close }}>نسخ من المحتوى الشائع</div>
@@ -71,7 +71,7 @@ export const CdnLibraryScene: React.FC<{ opacity: number; localSeconds: number }
         );
       })}
 
-      <div style={{ position: "absolute", left: 250, right: 250, top: 640, textAlign: "center", color: BRAND.muted, fontSize: 14, ...enterStyle(close, { dy: 10 }) }}>
+      <div style={{ position: "absolute", left: 250, right: 250, top: 578, textAlign: "center", color: BRAND.muted, fontSize: 14, ...enterStyle(close, { dy: 10 }) }}>
         المحتوى الأقرب في الشبكة المناسبة = نقل أكثر كفاءة
       </div>
     </div>

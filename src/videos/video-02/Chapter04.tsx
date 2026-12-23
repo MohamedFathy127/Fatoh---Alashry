@@ -28,10 +28,15 @@ export const Chapter04: React.FC = () => {
         toTimelineSeconds(chapter.start),
         toTimelineSeconds(chapter.end),
     );
+    if (chapterOpacity <= 0) return null;
 
     const sceneOpacity = (range: { start: number; end: number }) =>
         opacityForRange(seconds, toTimelineSeconds(range.start), toTimelineSeconds(range.end));
     const localTime = (start: number) => toSourceTimelineSeconds(seconds) - start;
+    const bufferOpacity = sceneOpacity(CHAPTER_04_SCENES.bufferProblem);
+    const segmentsOpacity = sceneOpacity(CHAPTER_04_SCENES.segments);
+    const adaptiveOpacity = sceneOpacity(CHAPTER_04_SCENES.adaptiveDecision);
+    const qualityOpacity = sceneOpacity(CHAPTER_04_SCENES.qualitySwitch);
 
     return (
         <div
@@ -69,22 +74,30 @@ export const Chapter04: React.FC = () => {
                     backgroundSize: "28px 28px",
                 }}
             />
-            <BufferProblemScene
-                opacity={sceneOpacity(CHAPTER_04_SCENES.bufferProblem)}
-                localSeconds={localTime(CHAPTER_04_SCENES.bufferProblem.start)}
-            />
-            <SegmentedVideoScene
-                opacity={sceneOpacity(CHAPTER_04_SCENES.segments)}
-                localSeconds={localTime(CHAPTER_04_SCENES.segments.start)}
-            />
-            <AdaptiveDecisionScene
-                opacity={sceneOpacity(CHAPTER_04_SCENES.adaptiveDecision)}
-                localSeconds={localTime(CHAPTER_04_SCENES.adaptiveDecision.start)}
-            />
-            <QualitySwitchScene
-                opacity={sceneOpacity(CHAPTER_04_SCENES.qualitySwitch)}
-                localSeconds={localTime(CHAPTER_04_SCENES.qualitySwitch.start)}
-            />
+            {bufferOpacity > 0 ? (
+                <BufferProblemScene
+                    opacity={bufferOpacity}
+                    localSeconds={localTime(CHAPTER_04_SCENES.bufferProblem.start)}
+                />
+            ) : null}
+            {segmentsOpacity > 0 ? (
+                <SegmentedVideoScene
+                    opacity={segmentsOpacity}
+                    localSeconds={localTime(CHAPTER_04_SCENES.segments.start)}
+                />
+            ) : null}
+            {adaptiveOpacity > 0 ? (
+                <AdaptiveDecisionScene
+                    opacity={adaptiveOpacity}
+                    localSeconds={localTime(CHAPTER_04_SCENES.adaptiveDecision.start)}
+                />
+            ) : null}
+            {qualityOpacity > 0 ? (
+                <QualitySwitchScene
+                    opacity={qualityOpacity}
+                    localSeconds={localTime(CHAPTER_04_SCENES.qualitySwitch.start)}
+                />
+            ) : null}
         </div>
     );
 };

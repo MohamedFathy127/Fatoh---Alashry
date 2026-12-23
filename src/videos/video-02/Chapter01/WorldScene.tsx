@@ -28,16 +28,16 @@ export const WorldScene: React.FC<{ opacity: number; localSeconds: number }> = (
       </MotionLayer>
 
       <StageSvg>
-        <FlowPath x1={640} y1={300} x2={280} y2={390} progress={sceneProgress(localSeconds, 0.3, 2.5)} seconds={localSeconds} packets={2} speed={0.7} />
-        <FlowPath x1={640} y1={300} x2={640} y2={390} progress={sceneProgress(localSeconds, 0.55, 2.75)} seconds={localSeconds} packets={2} speed={0.65} />
-        <FlowPath x1={640} y1={300} x2={1000} y2={390} progress={sceneProgress(localSeconds, 0.8, 3)} seconds={localSeconds} packets={2} speed={0.6} />
+        <FlowPath x1={640} y1={300} x2={280} y2={370} progress={sceneProgress(localSeconds, 0.3, 2.5)} seconds={localSeconds} packets={2} speed={0.7} />
+        <FlowPath x1={640} y1={300} x2={640} y2={370} progress={sceneProgress(localSeconds, 0.55, 2.75)} seconds={localSeconds} packets={2} speed={0.65} />
+        <FlowPath x1={640} y1={300} x2={1000} y2={370} progress={sceneProgress(localSeconds, 0.8, 3)} seconds={localSeconds} packets={2} speed={0.6} />
       </StageSvg>
 
-      <CountryCard x={175} y={400} code="EG" name="مصر" detail="مشاهدة من الموبايل" device="MOBILE" opacity={opacity} frame={Math.max(0, (localSeconds - 1) * 30)} />
-      <CountryCard x={535} y={400} code="US" name="أمريكا" detail="شاشة بجودة عالية" device="LAPTOP" opacity={opacity} frame={Math.max(0, (localSeconds - 1.15) * 30)} />
-      <CountryCard x={895} y={400} code="JP" name="اليابان" detail="تشغيل بدون تقطيع" device="SMART TV" opacity={opacity} frame={Math.max(0, (localSeconds - 1.3) * 30)} />
+      <CountryCard x={175} y={380} code="EG" name="مصر" detail="مشاهدة من الموبايل" device="MOBILE" opacity={opacity} frame={Math.max(0, (localSeconds - 1) * 30)} />
+      <CountryCard x={535} y={380} code="US" name="أمريكا" detail="شاشة بجودة عالية" device="LAPTOP" opacity={opacity} frame={Math.max(0, (localSeconds - 1.15) * 30)} />
+      <CountryCard x={895} y={380} code="JP" name="اليابان" detail="تشغيل بدون تقطيع" device="SMART TV" opacity={opacity} frame={Math.max(0, (localSeconds - 1.3) * 30)} />
 
-      <div style={{ position: "absolute", left: 340, right: 340, top: 590, display: "flex", justifyContent: "center", gap: 10, opacity: showQuality }}>
+      <div style={{ position: "absolute", left: 340, right: 340, top: 548, display: "flex", justifyContent: "center", gap: 10, opacity: showQuality }}>
         {["4K", "HIGH QUALITY", "NO BUFFERING"].map((tag, index) => {
           const tagIn = sceneProgress(localSeconds, 4.1 + index * 0.12, 4.65 + index * 0.12);
           return (
