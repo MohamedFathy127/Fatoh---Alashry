@@ -26,6 +26,13 @@ export const OPENING_SCENES = {
     journey: { start: 28, end: 39 },
 } as const;
 
+export const CHAPTER_02_SCENES = {
+    deviceProblem: { start: 39, end: 64 },
+    processing: { start: 64, end: 81 },
+    codec: { start: 81, end: 102 },
+    outputs: { start: 102, end: 112 },
+} as const;
+
 export const CHAPTER_03_PHASES = [
     { start: 112, end: 147 },
     { start: 147, end: 241 },
