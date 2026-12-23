@@ -62,4 +62,12 @@ export const CHAPTER_06_SCENES = {
     reliabilityEngineering: { start: 368, end: 384 },
 } as const;
 
+export const CHAPTER_07_SCENES = {
+    scalingQuestion: { start: 384, end: 395 },
+    restaurantExpansion: { start: 395, end: 401 },
+    horizontalScaling: { start: 401, end: 411 },
+    autoScaling: { start: 411, end: 427 },
+    scalingDiscipline: { start: 427, end: 432 },
+} as const;
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
