@@ -81,12 +81,12 @@ export const Chapter01: React.FC = () => {
         }}
       />
 
-      <UploadScene opacity={sceneOpacity(OPENING_SCENES.upload)} localSeconds={sourceSeconds - OPENING_SCENES.upload.start)} />
-      <ViewersCounterScene opacity={sceneOpacity(OPENING_SCENES.viewers)} localSeconds={sourceSeconds - OPENING_SCENES.viewers.start)} />
-      <WorldScene opacity={sceneOpacity(OPENING_SCENES.world)} localSeconds={sourceSeconds - OPENING_SCENES.world.start)} />
-      <BigQuestionScene opacity={sceneOpacity(OPENING_SCENES.question)} localSeconds={sourceSeconds - OPENING_SCENES.question.start)} />
-      <RevealScene opacity={sceneOpacity(OPENING_SCENES.reveal)} localSeconds={sourceSeconds - OPENING_SCENES.reveal.start)} />
-      <JourneyScene opacity={sceneOpacity(OPENING_SCENES.journey)} localSeconds={sourceSeconds - OPENING_SCENES.journey.start)} />
+      <UploadScene opacity={sceneOpacity(OPENING_SCENES.upload)} localSeconds={sourceSeconds - OPENING_SCENES.upload.start} />
+      <ViewersCounterScene opacity={sceneOpacity(OPENING_SCENES.viewers)} localSeconds={sourceSeconds - OPENING_SCENES.viewers.start} />
+      <WorldScene opacity={sceneOpacity(OPENING_SCENES.world)} localSeconds={sourceSeconds - OPENING_SCENES.world.start} />
+      <BigQuestionScene opacity={sceneOpacity(OPENING_SCENES.question)} localSeconds={sourceSeconds - OPENING_SCENES.question.start} />
+      <RevealScene opacity={sceneOpacity(OPENING_SCENES.reveal)} localSeconds={sourceSeconds - OPENING_SCENES.reveal.start} />
+      <JourneyScene opacity={sceneOpacity(OPENING_SCENES.journey)} localSeconds={sourceSeconds - OPENING_SCENES.journey.start} />
     </div>
   );
 };
