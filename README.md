@@ -1,6 +1,6 @@
-# فيديوهات فتوح والعشري
+# فيديوهات Vedok
 
-**Orientation (English):** This repo renders the "فتوح والعشري" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production (see `AGENTS.md`): the agent analyses the script, generates the narration with the voice Charon, decides every scene and every motion, and renders the video without asking anything. The videos already here are the minimum quality bar, not the ceiling.
+**Orientation (English):** This repo renders the "Vedok" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production (see `AGENTS.md`): the agent analyses the script, generates the narration with the voice Charon, decides every scene and every motion, and renders the video without asking anything. The videos already here are the minimum quality bar, not the ceiling.
 
 ## ابدأ من هنا
 
