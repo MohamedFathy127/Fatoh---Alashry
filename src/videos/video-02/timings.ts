@@ -48,4 +48,11 @@ export const CHAPTER_04_SCENES = {
     qualitySwitch: { start: 273, end: 282 },
 } as const;
 
+export const CHAPTER_05_SCENES = {
+    restaurantQueue: { start: 282, end: 295 },
+    loadBalancerFlow: { start: 295, end: 305 },
+    distributionFactors: { start: 305, end: 314 },
+    notOneBox: { start: 314, end: 324 },
+} as const;
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
