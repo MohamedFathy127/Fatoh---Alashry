@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { clamp01, easeOutCubic, enterStyle, prog } from "./Motion";
-import { SceneLabel, sceneProgress } from "./Shared";
+import { clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 export const ViewersCounterScene: React.FC<{ opacity: number; localSeconds: number }> = ({
   opacity,
