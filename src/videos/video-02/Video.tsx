@@ -22,7 +22,7 @@ export const Video: React.FC = () => {
 
     return (
         <>
-            <Audio src={staticFile("voice 1.mp3")} />
+            <Audio src={staticFile("video-02/voice.mp3")} />
             <BrandedVideo
                 title={SCRIPT.title}
                 caption={SCRIPT.beats[resolvedBeatIndex].caption}
