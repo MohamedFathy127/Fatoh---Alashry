@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { MotionLayer, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 const LINE_CARDS = [0, 1, 2].map((n) => ({
   x: 70 + n * 273,

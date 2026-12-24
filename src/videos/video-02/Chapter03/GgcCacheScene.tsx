@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, breathe, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { FlowPath, MotionLayer, StageSvg, breathe, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 export const GgcCacheScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const metric = sceneProgress(localSeconds, 14, 23);

@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, sceneProgress } from "../Chapter01/Shared";
+import { MotionLayer, clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, sceneProgress } from "../../../brand/scene/Shared";
 
 const OUTPUTS = [
   { quality: "360p", use: "اتصال محدود", width: 72 },

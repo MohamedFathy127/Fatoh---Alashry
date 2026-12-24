@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, breathe, clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, VideoGlyph, sceneProgress } from "../Chapter01/Shared";
+import { FlowPath, MotionLayer, StageSvg, breathe, clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, VideoGlyph, sceneProgress } from "../../../brand/scene/Shared";
 
 const DEVICES = [
   { label: "شاشة 4K", spec: "HIGH RESOLUTION", note: "جودة عالية", width: 92 },

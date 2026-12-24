@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { MotionLayer, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 const FACTORS = [
   { x: 100, progress: (s: number) => sceneProgress(s, 0.3, 2), label: "REQUEST LOAD", labelColor: BRAND.accent, title: "عدد الطلبات", detail: "حجم الشغل اللي داخل", tag: "LOAD", tagColor: BRAND.accent },

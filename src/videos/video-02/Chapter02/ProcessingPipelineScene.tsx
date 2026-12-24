@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, breathe, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, VideoGlyph, sceneProgress } from "../Chapter01/Shared";
+import { FlowPath, MotionLayer, StageSvg, breathe, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, VideoGlyph, sceneProgress } from "../../../brand/scene/Shared";
 
 export const ProcessingPipelineScene: React.FC<{ opacity: number; localSeconds: number }> = ({
   opacity,

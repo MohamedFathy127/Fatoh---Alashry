@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { sceneProgress } from "../Chapter01/Shared";
+import { clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { sceneProgress } from "../../../brand/scene/Shared";
 
 const STAGES = ["UPLOAD", "PROCESS", "DISTRIBUTE", "DELIVER", "ADAPT", "PROTECT", "SCALE"];
 
@@ -55,7 +55,7 @@ export const FinalSystemRevealScene: React.FC<{ opacity: number; localSeconds: n
       <div style={{ position: "absolute", left: 0, right: 0, top: 535, textAlign: "center", ...enterStyle(final, { dy: 14 }) }}>
         <div style={{ color: BRAND.accent, fontFamily: BRAND.fontMono, fontSize: 15, fontWeight: 800, letterSpacing: 1 }}>ONE VIDEO · A WHOLE INFRASTRUCTURE</div>
         <div style={{ width: 72, height: 4, borderRadius: 9, background: BRAND.accent, margin: "18px auto" }} />
-        <div style={{ color: BRAND.muted, fontSize: 17 }}>فتوح والعشري</div>
+        <div style={{ color: BRAND.muted, fontSize: 17 }}>Vedok</div>
       </div>
     </div>
   );
