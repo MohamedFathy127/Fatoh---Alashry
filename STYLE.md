@@ -42,7 +42,7 @@
 
 ## تشريح الكارت واللوحة
 
-`SceneCard` في `Chapter01/Shared.tsx` هو الكارت الوحيد: `padding: 22`، `borderRadius: 22`، `border: 1.5px` (بـ`border`، أو `accent` للكارت المحوري)، خلفية `linear-gradient(145deg, surface, background)`، ظل `0 0 34px ${accent}20` للمحوري و`0 16px 36px rgba(0,0,0,0.24)` لغيره، `direction: rtl`. المقاسات الشائعة: عرض **230–300** وارتفاع **138–210**.
+`SceneCard` في `src/brand/scene/Shared.tsx` هو الكارت الوحيد: `padding: 22`، `borderRadius: 22`، `border: 1.5px` (بـ`border`، أو `accent` للكارت المحوري)، خلفية `linear-gradient(145deg, surface, background)`، ظل `0 0 34px ${accent}20` للمحوري و`0 16px 36px rgba(0,0,0,0.24)` لغيره، `direction: rtl`. المقاسات الشائعة: عرض **230–300** وارتفاع **138–210**.
 
 `SceneLabel` هو ليبل الكارت: mono بحجم **12**، وزن `700`، `letterSpacing: 0.4`، `direction: ltr`، محاذاة يسار، `muted` افتراضيًا (أو `accent`)، و`marginBottom: 13`. داخل الكارت: عنوان **21–24** بوزن `900`، وسطر شرح **13–14** بـ`muted`. الشرائح والـtags: `borderRadius: 99`، `padding: 8px 15px`، mono **11**، `direction: ltr`.
 
@@ -52,7 +52,7 @@
 
 - الدخول بـ`spring` بإعدادات `damping: 16–18` و`stiffness: 110–120` (المسرح 16/120، الكروت 17/115، الفصل 18/110).
 - كل دخول مصحوب بإزاحة صغيرة (`dy: 12–22`)، تصغير بسيط (`scaleFrom: 0.88–0.92`)، و`opacity` من 0 إلى 1 بتخفيف `easeOutCubic`.
-- استخدم المساعدات الموجودة: `prog` و`progOut` و`loopPhase` و`easeOutCubic` و`MotionLayer` و`enterStyle` و`FlowPath` و`breathe` في `Chapter01/Motion.tsx`، و`sceneProgress` في `Shared.tsx`. لا تكتب easing يدويًا.
+- استخدم المساعدات الموجودة: `prog` و`progOut` و`loopPhase` و`easeOutCubic` و`MotionLayer` و`enterStyle` و`FlowPath` و`breathe` في `src/brand/scene/Motion.tsx`، و`sceneProgress` في `src/brand/scene/Shared.tsx`. لا تكتب easing يدويًا.
 - الـstagger بين عناصر المجموعة الواحدة **0.12–0.14** ثانية.
 - **فكرة بصرية واحدة في اللحظة:** كل beat له حدث بصري واحد يخدم معناه (إبراز، بطاقة، سهم، تحوّل حالة، كشف)، مع تغيير بصري هادف كل 3–5 ثوانٍ عندما يسمح النص.
 - انتقالات المشاهد: crossfade على شفافية المشهد بمدة **0.28** ثانية (`opacityForRange` في `ChapterNN.tsx`). الفصل يدخل بـ`spring` مع `translateY(12px)` ويخرج بـfade **0.35** ثانية. لا قطع، ولا wipes، ولا zoom على المسرح.
@@ -76,8 +76,17 @@
 
 ## المصدر
 
-القيم أعلاه من `src/brand/tokens.ts` و`src/brand/Stage.tsx` و`src/brand/Caption.tsx` و`src/brand/BrandedVideo.tsx`، والنطاقات موثقة أيضًا في `LAYOUT.md`. مساعدات المشاهد في `src/videos/video-02/Chapter01/Motion.tsx` و`Chapter01/Shared.tsx`، والزمن في `src/videos/video-02/timings.ts`.
+القيم أعلاه من `src/brand/tokens.ts` و`src/brand/Stage.tsx` و`src/brand/Caption.tsx` و`src/brand/BrandedVideo.tsx`، والنطاقات موثقة أيضًا في `LAYOUT.md`. مساعدات المشاهد في `src/brand/scene/Motion.tsx` و`src/brand/scene/Shared.tsx`، والزمن في `src/videos/video-02/timings.ts`.
 
 كل الفصول تستورد مساعدات الحركة والمشهد من `src/brand/scene/Motion.tsx` و`src/brand/scene/Shared.tsx`؛ خذها منهما للفيديو الجديد.
 
-مشاهد مرجعية تقرأها كأمثلة على النمط: `Chapter01/WorldScene.tsx` (بطاقة مركزية + مسارات + شرائح)، `Chapter02/ProcessingPipelineScene.tsx` (خط معالجة بثلاث مراحل)، `Chapter03/CdnLibraryScene.tsx` (أصل واحد يتفرع)، `Chapter04/SegmentedVideoScene.tsx` (تحوّل حالة على المسار).
+## الأمثلة المرجعية — من أين تبدأ
+
+1. **`src/videos/video-03/` هو المرجع الحالي وأول مكان تبدأ منه.** أصغر مثال كامل على مستوى الجودة المطلوب: 18.4 ثانية، 5 beats، 5 مشاهد، صوت + سكريبت + توقيتات + مشاهد + render في مجلد واحد. اقرأه الأول: `script.ts` ثم `timings.ts` ثم `layout.ts` ثم `parts.tsx` ثم `scenes/`، وبعده `reference/` للمقارنة البصرية.
+2. **`src/videos/video-02/` هو مكتبة الأنماط.** بعد `video-03`، خد منه النوع البصري اللي تحتاجه: `Chapter01/WorldScene.tsx` (بطاقة مركزية + مسارات + شرائح)، `Chapter02/ProcessingPipelineScene.tsx` (خط معالجة بثلاث مراحل)، `Chapter03/CdnLibraryScene.tsx` (أصل واحد يتفرّع)، `Chapter04/SegmentedVideoScene.tsx` (تحوّل حالة على المسار).
+
+## القاعدة: الأمثلة للتركيب فقط
+
+الأمثلة مراجع **للتركيب والبنية فقط**: إزاي الفكرة بتتقسّم، وإزاي العناصر بتترتب، وإزاي الحركة بتخدم المعنى. كل لون، وكل خط، وكل مسافة، وكل قاعدة caption بتتاخد من الطبقة المشتركة (`src/brand/tokens.ts`، `Stage.tsx`، `Caption.tsx`، `BrandedVideo.tsx`، `src/brand/scene/`) — **ولا قيمة واحدة بتتنسخ من مثال**. لو لقيت رقم في مثال ومش لاقي أصله في الطبقة المشتركة، الرقم ده تفصيل خاص بالفيديو ده ومش حجة تتكرر.
+
+كذلك: تقسيم `video-02` لفصول هو تنظيم الفيديو ده للسكريبت بتاعه، مش قالب. عدد الفصول والمشاهد بيتبع السكريبت الجديد.
