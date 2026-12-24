@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, sceneProgress } from "../Chapter01/Shared";
+import { FlowPath, MotionLayer, StageSvg, clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, sceneProgress } from "../../../brand/scene/Shared";
 
 export const SinglePointBottleneckScene: React.FC<{ opacity: number; localSeconds: number }> = ({ opacity, localSeconds }) => {
   const crowd = sceneProgress(localSeconds, 5, 13);

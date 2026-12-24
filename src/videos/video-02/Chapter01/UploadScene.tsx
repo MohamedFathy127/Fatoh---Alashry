@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, breathe, enterStyle, prog } from "./Motion";
-import { SceneCard, SceneLabel, VideoGlyph } from "./Shared";
+import { MotionLayer, breathe, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, VideoGlyph } from "../../../brand/scene/Shared";
 
 export const UploadScene: React.FC<{ opacity: number; localSeconds: number }> = ({
   opacity,

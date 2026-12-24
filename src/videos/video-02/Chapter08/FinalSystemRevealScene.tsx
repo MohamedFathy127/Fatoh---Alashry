@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { sceneProgress } from "../Chapter01/Shared";
+import { clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { sceneProgress } from "../../../brand/scene/Shared";
 
 const STAGES = ["UPLOAD", "PROCESS", "DISTRIBUTE", "DELIVER", "ADAPT", "PROTECT", "SCALE"];
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, enterStyle, prog } from "./Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "./Shared";
+import { FlowPath, MotionLayer, StageSvg, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 const STEPS = [
   { tag: "01 · UPLOAD", title: "رفع الفيديو", detail: "ORIGINAL 4K" },

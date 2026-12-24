@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, clamp01, easeOutCubic, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { MotionLayer, clamp01, easeOutCubic, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 const BEFORE = Array.from({ length: 14 }, (_, i) => i);
 const AFTER = Array.from({ length: 9 }, (_, i) => i);

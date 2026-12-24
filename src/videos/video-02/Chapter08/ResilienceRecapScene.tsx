@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel } from "../Chapter01/Shared";
+import { MotionLayer, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel } from "../../../brand/scene/Shared";
 
 const LAYERS = ["Load Balancing", "Failover", "Scaling"];
 
