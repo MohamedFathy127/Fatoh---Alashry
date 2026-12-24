@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { MotionLayer, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, sceneProgress } from "../Chapter01/Shared";
+import { MotionLayer, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, sceneProgress } from "../../../brand/scene/Shared";
 
 const CHECKS = ["مراقبة", "اختبار ضغط", "توقيت التوسع"];
 

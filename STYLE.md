@@ -78,6 +78,6 @@
 
 القيم أعلاه من `src/brand/tokens.ts` و`src/brand/Stage.tsx` و`src/brand/Caption.tsx` و`src/brand/BrandedVideo.tsx`، والنطاقات موثقة أيضًا في `LAYOUT.md`. مساعدات المشاهد في `src/videos/video-02/Chapter01/Motion.tsx` و`Chapter01/Shared.tsx`، والزمن في `src/videos/video-02/timings.ts`.
 
-كل الفصول تستورد مساعدات الحركة والمشهد من `src/videos/video-02/Chapter01/Motion.tsx` و`src/videos/video-02/Chapter01/Shared.tsx`؛ خذها منهما للفيديو الجديد.
+كل الفصول تستورد مساعدات الحركة والمشهد من `src/brand/scene/Motion.tsx` و`src/brand/scene/Shared.tsx`؛ خذها منهما للفيديو الجديد.
 
 مشاهد مرجعية تقرأها كأمثلة على النمط: `Chapter01/WorldScene.tsx` (بطاقة مركزية + مسارات + شرائح)، `Chapter02/ProcessingPipelineScene.tsx` (خط معالجة بثلاث مراحل)، `Chapter03/CdnLibraryScene.tsx` (أصل واحد يتفرع)، `Chapter04/SegmentedVideoScene.tsx` (تحوّل حالة على المسار).

@@ -1,6 +1,6 @@
 import React from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { BRAND } from "../../../brand/tokens";
+import { BRAND } from "../tokens";
 
 export const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 

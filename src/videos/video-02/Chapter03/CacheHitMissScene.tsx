@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../../../brand/tokens";
-import { FlowPath, MotionLayer, StageSvg, enterStyle, prog } from "../Chapter01/Motion";
-import { SceneCard, SceneLabel, sceneProgress } from "../Chapter01/Shared";
+import { FlowPath, MotionLayer, StageSvg, enterStyle, prog } from "../../../brand/scene/Motion";
+import { SceneCard, SceneLabel, sceneProgress } from "../../../brand/scene/Shared";
 
 const OUTCOMES = [
   { label: "جاي من مصدر أبعد", color: BRAND.warning, x: 255, progress: (s: number) => sceneProgress(s, 9, 16) },

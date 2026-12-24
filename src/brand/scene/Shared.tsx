@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring } from "remotion";
-import { BRAND } from "../../../brand/tokens";
+import { BRAND } from "../tokens";
 
 const CLAMP = {
   extrapolateLeft: "clamp" as const,
