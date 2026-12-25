@@ -27,7 +27,7 @@
 |---|---|---|
 | `src/brand/tokens.ts` | المصدر الوحيد للألوان والخطوط ومقاس المسرح | أي مشهد بيحتاج لون أو خط |
 | `src/brand/Stage.tsx` | الخلفية والشبكة و`scale: 1.5` وتحميل Cairo وIBM Plex Mono | قبل ما تفهم ليه الأرقام 1280×720 |
-| `src/brand/Caption.tsx` | صندوق الـcaption بإعداداته الثابتة | قبل أي شغل على نص تحت |
+| `src/brand/Caption.tsx` | الكابشن الحالي؛ لسه بيرسم الصندوق القديم، والمواصفة الجديدة في `STYLE.md` | قبل أي شغل على الكابشن |
 | `src/brand/BrandedVideo.tsx` | التركيب: `Stage` + شريط العنوان + `Caption` | أول ما تبني `Video.tsx` |
 | `src/brand/MessageBubble.tsx` | فقاعة رسالة جاهزة | لو المشهد محتاج فقاعة نص |
 | `src/brand/scene/Motion.tsx` | مساعدات الحركة: `prog`، `progOut`، `loopPhase`، `easeOutCubic`، `MotionLayer`، `enterStyle`، `FlowPath`، `breathe` | أول ما تحرّك أي عنصر |

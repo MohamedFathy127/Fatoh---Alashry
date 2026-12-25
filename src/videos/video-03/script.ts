@@ -6,6 +6,9 @@ import type { SceneId } from "./timings";
  * Each beat names its scene instead of repeating start/end: the scene range in
  * timings.ts is the single source of those numbers, so a caption can never
  * drift away from the picture it belongs to. Captions are the narration text.
+ *
+ * Captions stay in the video: they are burned into the picture, never removed
+ * and never exported as an external SRT (STYLE.md, «الكابشن — المواصفة الكاملة»).
  */
 export const SCRIPT = {
   title: "إزاي يوتيوب بيختار جودة الفيديو؟",
