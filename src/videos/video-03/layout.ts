@@ -3,10 +3,15 @@
  *
  * Only positions, sizes and gaps live here. No colour, no font, no easing:
  * those come from src/brand/tokens.ts and src/brand/scene. A scene file should
- * read as layout, never as a list of magic numbers, and no element below is
- * allowed past CAPTION_SAFE_Y.
+ * read as layout, never as a list of magic numbers.
+ *
+ * Two lines bound the bottom of the stage (LAYOUT.md):
+ * - CAPTION_SAFE_Y: an element that ends above this needs no further thought.
+ * - CAPTION_TOP: the caption's fixed top edge. Nothing may cross it, and the
+ *   caption is the only thing written below CAPTION_SAFE_Y.
  */
 export const CAPTION_SAFE_Y = 560;
+export const CAPTION_TOP = 604;
 
 export const TITLE = { top: 100, size: 30 } as const;
 
