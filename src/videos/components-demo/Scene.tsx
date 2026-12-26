@@ -3,7 +3,17 @@ import { Title } from "../../brand/components/Title";
 import { Chart } from "../../brand/components/Chart";
 import { Network } from "../../brand/components/Network";
 import { ScatterPlot } from "../../brand/components/ScatterPlot";
+import { panelColumns, panelRows } from "../../brand/components/Frame";
 import { STARTS } from "./timings";
+
+/**
+ * The demo lays its panels out with panelColumns / panelRows, never by writing
+ * x and width by hand: the two columns share one gutter, and their outer edges
+ * line up top and bottom.
+ */
+const PANEL_AREA = { x: 60, y: 120, width: 1160, height: 430 };
+const [scatterPanel, rightColumn] = panelColumns(PANEL_AREA, [580, 560]);
+const [networkPanel, chartPanel] = panelRows(rightColumn, [190, 220]);
 
 /**
  * One scene that uses the four content components with plausible data. The
@@ -21,10 +31,7 @@ export const ComponentsScene: React.FC<{ seconds: number }> = ({ seconds }) => (
         <Network
             seconds={seconds}
             start={STARTS.network}
-            x={660}
-            y={120}
-            width={560}
-            height={190}
+            {...networkPanel}
             title="خط الإنتاج"
             nodes={[
                 { id: "script", label: "سكريبت", column: 0 },
@@ -43,10 +50,7 @@ export const ComponentsScene: React.FC<{ seconds: number }> = ({ seconds }) => (
         <Chart
             seconds={seconds}
             start={STARTS.chart}
-            x={660}
-            y={326}
-            width={560}
-            height={224}
+            {...chartPanel}
             title="نسبة الإكمال لكل جزء"
             unit="%"
             accentIndex={0}
@@ -61,10 +65,7 @@ export const ComponentsScene: React.FC<{ seconds: number }> = ({ seconds }) => (
         <ScatterPlot
             seconds={seconds}
             start={STARTS.scatter}
-            x={60}
-            y={132}
-            width={600}
-            height={416}
+            {...scatterPanel}
             title="طول الفيديو ضد نسبة الإكمال"
             xMax={13}
             yMax={100}
