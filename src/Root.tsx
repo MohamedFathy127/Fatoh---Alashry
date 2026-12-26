@@ -10,6 +10,11 @@ import {
   Video as MotionGrammarVideo,
 } from "./videos/motion-grammar/Video";
 import {
+  DURATION_IN_FRAMES as COMPONENTS_DURATION,
+  FPS as COMPONENTS_FPS,
+  Video as ComponentsDemoVideo,
+} from "./videos/components-demo/Video";
+import {
   DURATION_IN_FRAMES as VIDEO_03_DURATION,
   FPS as VIDEO_03_FPS,
   Video as VedokDemoVideo,
@@ -43,6 +48,14 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={{ mode: "after" as const }}
+      />
+      <Composition
+        id="ComponentsDemo"
+        component={ComponentsDemoVideo}
+        durationInFrames={COMPONENTS_DURATION}
+        fps={COMPONENTS_FPS}
+        width={1920}
+        height={1080}
       />
       <Composition
         id="VedokDemo"
