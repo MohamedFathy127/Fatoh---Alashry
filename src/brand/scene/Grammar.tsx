@@ -281,7 +281,7 @@ export const SignalLight: React.FC<{
  * A scene calls these instead of composing the primitives by hand.
  * ------------------------------------------------------------------ */
 
-type Pt = { x: number; y: number };
+export type Pt = { x: number; y: number };
 
 const polylineLength = (points: Pt[]) => {
     let total = 0;
@@ -315,15 +315,130 @@ export const pointOnPolyline = (points: Pt[], t: number): Pt => {
 const polylinePath = (points: Pt[], closed = false) =>
     points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ") + (closed ? " Z" : "");
 
+/* ------------------------------------------------------------------ *
+ * Shape geometry.
+ *
+ * A box and everything drawn around it share one geometry: same rect, same
+ * corner radius, same edge. An outline, a trace, a border or a highlight that
+ * is drawn on a shape's bounding box instead of on the shape itself reads as a
+ * second box sitting on the first, and it is wrong even when it is one pixel
+ * off. Shapes are described as a RoundedBox and the drawing is derived from it.
+ * ------------------------------------------------------------------ */
+
+export type RoundedBox = { x: number; y: number; width: number; height: number; radius: number };
+
+/** The radius a box can actually use: a 16px radius on a 12px bar is a 6px radius. */
+export const boxRadius = (box: RoundedBox) =>
+    Math.max(0, Math.min(box.radius, box.width / 2, box.height / 2));
+
+/**
+ * The same box, shrunk by `by` on every side, with the radius shrunk with it.
+ * A stroke of width w sits on a shape's own edge when its path is inset by
+ * w / 2: half the stroke then covers the edge and half falls inside the shape,
+ * and no part of it hangs outside the fill.
+ */
+export const insetBox = (box: RoundedBox, by: number): RoundedBox => ({
+    x: box.x + by,
+    y: box.y + by,
+    width: Math.max(0, box.width - by * 2),
+    height: Math.max(0, box.height - by * 2),
+    radius: Math.max(0, box.radius - by),
+});
+
+/** The path of a rounded box, clockwise from the top edge. */
+export const roundedBoxPath = (box: RoundedBox): string => {
+    const r = boxRadius(box);
+    const right = box.x + box.width;
+    const bottom = box.y + box.height;
+    if (r === 0) {
+        return `M ${box.x} ${box.y} L ${right} ${box.y} L ${right} ${bottom} L ${box.x} ${bottom} Z`;
+    }
+    return [
+        `M ${box.x + r} ${box.y}`,
+        `L ${right - r} ${box.y}`,
+        `A ${r} ${r} 0 0 1 ${right} ${box.y + r}`,
+        `L ${right} ${bottom - r}`,
+        `A ${r} ${r} 0 0 1 ${right - r} ${bottom}`,
+        `L ${box.x + r} ${bottom}`,
+        `A ${r} ${r} 0 0 1 ${box.x} ${bottom - r}`,
+        `L ${box.x} ${box.y + r}`,
+        `A ${r} ${r} 0 0 1 ${box.x + r} ${box.y}`,
+        "Z",
+    ].join(" ");
+};
+
+type BoxSegment =
+    | { kind: "line"; from: Pt; to: Pt; length: number }
+    | { kind: "arc"; cx: number; cy: number; from: number; to: number; length: number };
+
+const roundedBoxSegments = (box: RoundedBox): BoxSegment[] => {
+    const r = boxRadius(box);
+    const right = box.x + box.width;
+    const bottom = box.y + box.height;
+    const arcLength = (Math.PI * r) / 2;
+    const segments: BoxSegment[] = [];
+    const line = (x1: number, y1: number, x2: number, y2: number) =>
+        segments.push({ kind: "line", from: { x: x1, y: y1 }, to: { x: x2, y: y2 }, length: Math.hypot(x2 - x1, y2 - y1) });
+    const corner = (cx: number, cy: number, from: number, to: number) =>
+        segments.push({ kind: "arc", cx, cy, from, to, length: arcLength });
+
+    line(box.x + r, box.y, right - r, box.y);
+    corner(right - r, box.y + r, -Math.PI / 2, 0);
+    line(right, box.y + r, right, bottom - r);
+    corner(right - r, bottom - r, 0, Math.PI / 2);
+    line(right - r, bottom, box.x + r, bottom);
+    corner(box.x + r, bottom - r, Math.PI / 2, Math.PI);
+    line(box.x, bottom - r, box.x, box.y + r);
+    corner(box.x + r, box.y + r, Math.PI, (Math.PI * 3) / 2);
+
+    return segments.filter((segment) => segment.length > 0.0001);
+};
+
+/** A point at 0..1 around a rounded box, by arc length: the same path the stroke draws. */
+export const pointOnRoundedBox = (box: RoundedBox, t: number): Pt => {
+    const r = boxRadius(box);
+    const segments = roundedBoxSegments(box);
+    const total = segments.reduce((sum, segment) => sum + segment.length, 0);
+    if (total === 0) {
+        return { x: box.x, y: box.y };
+    }
+    let left = clamp01(t) * total;
+    for (let index = 0; index < segments.length; index += 1) {
+        const segment = segments[index];
+        if (left <= segment.length || index === segments.length - 1) {
+            const local = clamp01(left / segment.length);
+            if (segment.kind === "line") {
+                return {
+                    x: segment.from.x + (segment.to.x - segment.from.x) * local,
+                    y: segment.from.y + (segment.to.y - segment.from.y) * local,
+                };
+            }
+            const angle = segment.from + (segment.to - segment.from) * local;
+            return { x: segment.cx + r * Math.cos(angle), y: segment.cy + r * Math.sin(angle) };
+        }
+        left -= segment.length;
+    }
+    return { x: box.x, y: box.y };
+};
+
 /**
  * GlowTrace: a glowing dot runs the outline of a shape and the outline is
  * drawn behind it. Nothing travels except the light; the shape itself is born
  * where it stays.
+ *
+ * Give it the shape's own geometry as `box` (the usual case: an outline around
+ * a bar, a node, a card). The path is the shape's rounded outline, and inset it
+ * by width / 2 with `insetBox` so the stroke sits on the shape's edge. Pass
+ * `points` only for a shape that is not a box.
+ *
+ * The light belongs to the trace: it fades out over GRAMMAR.glow once the
+ * outline is complete, so it never parks on a corner next to a label.
  */
 export const GlowTrace: React.FC<{
     seconds: number;
     at: number;
-    points: Pt[];
+    box?: RoundedBox;
+    points?: Pt[];
     closed?: boolean;
     color?: string;
     outline?: string;
@@ -333,6 +448,7 @@ export const GlowTrace: React.FC<{
 }> = ({
     seconds,
     at,
+    box,
     points,
     closed = false,
     color = BRAND.accent,
@@ -342,12 +458,16 @@ export const GlowTrace: React.FC<{
     duration = GRAMMAR.wipe,
 }) => {
     const p = clamp01((seconds - at) / duration);
-    if (p <= 0 || points.length < 2) {
+    const free = points ?? [];
+    if (p <= 0 || (!box && free.length < 2)) {
         return null;
     }
-    const d = polylinePath(points, closed);
     const ease = easeOutCubic(p);
-    const dot = pointOnPolyline(closed ? [...points, points[0]] : points, ease);
+    const d = box ? roundedBoxPath(box) : polylinePath(free, closed);
+    const dot = box
+        ? pointOnRoundedBox(box, ease)
+        : pointOnPolyline(closed ? [...free, free[0]] : free, ease);
+    const light = 1 - clamp01((seconds - (at + duration)) / GRAMMAR.glow);
     return (
         <g>
             <path
@@ -361,8 +481,12 @@ export const GlowTrace: React.FC<{
                 strokeDasharray={1}
                 strokeDashoffset={1 - ease}
             />
-            <circle cx={dot.x} cy={dot.y} r={dotSize * 2.4} fill={color} opacity={0.16} />
-            <circle cx={dot.x} cy={dot.y} r={dotSize} fill={color} opacity={0.95} />
+            {light > 0 ? (
+                <g opacity={light}>
+                    <circle cx={dot.x} cy={dot.y} r={dotSize * 2.4} fill={color} opacity={0.16} />
+                    <circle cx={dot.x} cy={dot.y} r={dotSize} fill={color} opacity={0.95} />
+                </g>
+            ) : null}
         </g>
     );
 };
