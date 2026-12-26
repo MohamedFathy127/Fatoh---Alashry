@@ -56,3 +56,44 @@ export const frameBodyStyle = (top: number): CSSProperties => ({
     right: 22,
     bottom: 18,
 });
+
+/**
+ * Frames never touch. Two frames that share an edge stack their 1.5px borders
+ * into one 2px seam, and their corner radii pull away from each other and open
+ * a notch at every junction: one panel then reads as sitting over or inside the
+ * other. Every panel is placed by these two helpers instead of by hand, so the
+ * gutter is the same everywhere and the outer edges of a column line up.
+ */
+export const FRAME_GUTTER = 20;
+
+export type PanelRect = { x: number; y: number; width: number; height: number };
+
+const splitPanelSpan = (start: number, span: number, ratios: number[], gutter: number) => {
+    const usable = Math.max(0, span - gutter * (ratios.length - 1));
+    const sum = ratios.reduce((total, ratio) => total + ratio, 0) || 1;
+    let at = start;
+    return ratios.map((ratio) => {
+        const size = (ratio / sum) * usable;
+        const cell = { start: at, size };
+        at += size + gutter;
+        return cell;
+    });
+};
+
+/** Panels side by side inside an area, one gutter apart, filling it edge to edge. */
+export const panelColumns = (area: PanelRect, ratios: number[], gutter = FRAME_GUTTER): PanelRect[] =>
+    splitPanelSpan(area.x, area.width, ratios, gutter).map((cell) => ({
+        x: cell.start,
+        y: area.y,
+        width: cell.size,
+        height: area.height,
+    }));
+
+/** Panels stacked inside an area, one gutter apart, filling it top to bottom. */
+export const panelRows = (area: PanelRect, ratios: number[], gutter = FRAME_GUTTER): PanelRect[] =>
+    splitPanelSpan(area.y, area.height, ratios, gutter).map((cell) => ({
+        x: area.x,
+        y: cell.start,
+        width: area.width,
+        height: cell.size,
+    }));
