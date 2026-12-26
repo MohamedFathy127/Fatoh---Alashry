@@ -90,13 +90,13 @@ export const StagedBuild: React.FC<{
  * Style for an element being born: it appears at its final position with a short
  * glow and a settle from 0.94, and it never slides in from anywhere.
  */
-export const birthStyle = (seconds: number, at: number): CSSProperties => {
+export const birthStyle = (seconds: number, at: number, glowScale = 1): CSSProperties => {
     const p = easeOutCubic(clamp01((seconds - at) / GRAMMAR.birth));
     const glowLeft = 1 - clamp01((seconds - at) / GRAMMAR.glow);
     return {
         opacity: p,
         transform: `scale(${0.94 + 0.06 * p})`,
-        filter: glowLeft > 0 ? `drop-shadow(0 0 ${14 * glowLeft}px ${BRAND.accent}AA)` : undefined,
+        filter: glowLeft > 0 && glowScale > 0 ? `drop-shadow(0 0 ${14 * glowLeft * glowScale}px ${BRAND.accent}AA)` : undefined,
     };
 };
 
@@ -275,3 +275,160 @@ export const SignalLight: React.FC<{
         </g>
     );
 };
+
+/* ------------------------------------------------------------------ *
+ * The four motion patterns, named as in the Codist spec.
+ * A scene calls these instead of composing the primitives by hand.
+ * ------------------------------------------------------------------ */
+
+type Pt = { x: number; y: number };
+
+const polylineLength = (points: Pt[]) => {
+    let total = 0;
+    for (let i = 1; i < points.length; i += 1) {
+        total += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+    }
+    return total;
+};
+
+/** Point at 0..1 along a polyline, by arc length. */
+export const pointOnPolyline = (points: Pt[], t: number): Pt => {
+    const total = polylineLength(points);
+    if (total === 0 || points.length < 2) {
+        return points[0] ?? { x: 0, y: 0 };
+    }
+    let left = clamp01(t) * total;
+    for (let i = 1; i < points.length; i += 1) {
+        const seg = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+        if (left <= seg || i === points.length - 1) {
+            const local = seg === 0 ? 0 : left / seg;
+            return {
+                x: points[i - 1].x + (points[i].x - points[i - 1].x) * local,
+                y: points[i - 1].y + (points[i].y - points[i - 1].y) * local,
+            };
+        }
+        left -= seg;
+    }
+    return points[points.length - 1];
+};
+
+const polylinePath = (points: Pt[], closed = false) =>
+    points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ") + (closed ? " Z" : "");
+
+/**
+ * GlowTrace: a glowing dot runs the outline of a shape and the outline is
+ * drawn behind it. Nothing travels except the light; the shape itself is born
+ * where it stays.
+ */
+export const GlowTrace: React.FC<{
+    seconds: number;
+    at: number;
+    points: Pt[];
+    closed?: boolean;
+    color?: string;
+    outline?: string;
+    width?: number;
+    dotSize?: number;
+    duration?: number;
+}> = ({
+    seconds,
+    at,
+    points,
+    closed = false,
+    color = BRAND.accent,
+    outline = BRAND.border,
+    width = 2.5,
+    dotSize = 5,
+    duration = GRAMMAR.wipe,
+}) => {
+    const p = clamp01((seconds - at) / duration);
+    if (p <= 0 || points.length < 2) {
+        return null;
+    }
+    const d = polylinePath(points, closed);
+    const ease = easeOutCubic(p);
+    const dot = pointOnPolyline(closed ? [...points, points[0]] : points, ease);
+    return (
+        <g>
+            <path
+                d={d}
+                fill="none"
+                stroke={outline}
+                strokeWidth={width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pathLength={1}
+                strokeDasharray={1}
+                strokeDashoffset={1 - ease}
+            />
+            <circle cx={dot.x} cy={dot.y} r={dotSize * 2.4} fill={color} opacity={0.16} />
+            <circle cx={dot.x} cy={dot.y} r={dotSize} fill={color} opacity={0.95} />
+        </g>
+    );
+};
+
+/**
+ * TextAfterShape: text that appears only after the shape it names. It cannot
+ * be scheduled before its shape: the birth time is the shape's time plus the
+ * grammar's wipe, so a label never leads the thing it labels.
+ */
+export const textAfterShapeAt = (shapeAt: number) => shapeAt + GRAMMAR.wipe;
+
+export const TextAfterShape: React.FC<{
+    seconds: number;
+    shapeAt: number;
+    style?: CSSProperties;
+    children: ReactNode;
+}> = ({ seconds, shapeAt, style, children }) => (
+    <div style={{ ...style, ...birthStyle(seconds, textAfterShapeAt(shapeAt)) }}>{children}</div>
+);
+
+/**
+ * PulseAlongPath: the signal pulses that travel along an already drawn
+ * connector. Each pulse runs once and stops; they are spaced by the grammar
+ * step so only one thing moves at a time.
+ */
+export const PulseAlongPath: React.FC<{
+    seconds: number;
+    at: number;
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
+    curve?: number;
+    color?: string;
+    pulses?: number;
+}> = ({ seconds, at, x1, y1, x2, y2, curve = -24, color = BRAND.accent, pulses = 1 }) => (
+    <g>
+        {Array.from({ length: pulses }, (_, index) => (
+            <SignalLight
+                key={index}
+                seconds={seconds}
+                at={at + index * GRAMMAR.step}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                curve={curve}
+                color={color}
+            />
+        ))}
+    </g>
+);
+
+/**
+ * SequentialEntrance: one scene, several elements, one entrance per grammar
+ * step, in the order handed in. The scene author passes a list and gets each
+ * item's birth time; it never counts steps by hand.
+ */
+export const SequentialEntrance: React.FC<{
+    seconds: number;
+    start: number;
+    count: number;
+    children: (index: number, at: number) => ReactNode;
+}> = ({ start, count, children }) => (
+    <>{Array.from({ length: count }, (_, index) => children(index, start + index * GRAMMAR.step))}</>
+);
+
+/** Birth time of the i-th element in a sequential entrance. */
+export const entranceAt = (start: number, index: number) => start + index * GRAMMAR.step;
