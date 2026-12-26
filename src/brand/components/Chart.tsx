@@ -1,10 +1,17 @@
 import React from "react";
 import { BRAND } from "../tokens";
-import { GRAMMAR, buildPlan, birthStyle, GlowTrace } from "../scene/Grammar";
+import { GRAMMAR, buildPlan, birthStyle, GlowTrace, insetBox } from "../scene/Grammar";
 import { clamp01, easeOutCubic } from "../scene/Motion";
 import { ComponentFrame } from "./Frame";
 
 export type ChartDatum = { label: string; value: number };
+
+/** One bar is one shape: the fill, its radius and the trace drawn on it all come from here. */
+const BAR_RADIUS = 8;
+const TRACE_WIDTH = 1.5;
+/** The value label clears the bar top by this much: the trace light runs along
+ *  the bar's own top edge, and the label may never crowd it. */
+const VALUE_GAP = 34;
 
 /**
  * Chart: a column chart from plain data. Give it labels and values; it works out
@@ -32,6 +39,22 @@ export const Chart: React.FC<{
     const max = Math.max(...data.map((d) => d.value), 1);
     const slot = (plotRight - plotLeft) / data.length;
     const barWidth = Math.min(52, slot * 0.52);
+    const accent = accentIndex >= 0 && accentIndex < data.length ? accentIndex : -1;
+    const accentCentre = accent >= 0 ? plotRight - slot * (accent + 0.5) : 0;
+    const accentHeight = accent >= 0 ? (data[accent].value / max) * plotHeight : 0;
+    const accentTrace =
+        accent >= 0
+            ? insetBox(
+                  {
+                      x: accentCentre - barWidth / 2,
+                      y: plotBottom - accentHeight,
+                      width: barWidth,
+                      height: accentHeight,
+                      radius: BAR_RADIUS,
+                  },
+                  TRACE_WIDTH / 2,
+              )
+            : null;
 
     return (
         <ComponentFrame
@@ -69,39 +92,13 @@ export const Chart: React.FC<{
                     strokeDasharray={1}
                     strokeDashoffset={1 - easeOutCubic(clamp01((seconds - plan.at[1]) / GRAMMAR.connector))}
                 />
-                {accentIndex >= 0 && accentIndex < data.length ? (
-                    (() => {
-                        const index = accentIndex;
-                        const centre = plotRight - slot * (index + 0.5);
-                        const barHeight = (data[index].value / max) * plotHeight;
-                        const left = centre - barWidth / 2;
-                        const top = plotBottom - barHeight;
-                        return (
-                            <GlowTrace
-                                seconds={seconds}
-                                at={plan.at[3 + index] + GRAMMAR.wipe}
-                                closed
-                                points={[
-                                    { x: left, y: top },
-                                    { x: left + barWidth, y: top },
-                                    { x: left + barWidth, y: plotBottom },
-                                    { x: left, y: plotBottom },
-                                ]}
-                                color={BRAND.accent}
-                                outline={BRAND.accent}
-                                width={1.5}
-                                dotSize={4}
-                            />
-                        );
-                    })()
-                ) : null}
             </svg>
             {data.map((datum, index) => {
                 const at = plan.at[3 + index];
                 const grow = easeOutCubic(clamp01((seconds - at) / GRAMMAR.wipe));
                 const barHeight = (datum.value / max) * plotHeight * grow;
                 const centre = plotRight - slot * (index + 0.5);
-                const accent = index === accentIndex;
+                const isAccent = index === accent;
                 return (
                     <React.Fragment key={datum.label}>
                         <div
@@ -111,11 +108,11 @@ export const Chart: React.FC<{
                                 top: plotBottom - barHeight,
                                 width: barWidth,
                                 height: Math.max(barHeight, 0.01),
-                                borderRadius: 8,
-                                background: accent
+                                borderRadius: BAR_RADIUS,
+                                background: isAccent
                                     ? `linear-gradient(180deg, ${BRAND.accent} 0%, ${BRAND.accent}99 100%)`
                                     : `linear-gradient(180deg, ${BRAND.border} 0%, ${BRAND.surface} 100%)`,
-                                border: `1px solid ${accent ? BRAND.accent : BRAND.border}`,
+                                border: isAccent ? undefined : `1px solid ${BRAND.border}`,
                                 boxSizing: "border-box",
                                 opacity: grow > 0 ? 1 : 0,
                             }}
@@ -125,13 +122,13 @@ export const Chart: React.FC<{
                                 position: "absolute",
                                 left: centre - slot / 2,
                                 width: slot,
-                                top: plotBottom - barHeight - 26,
+                                top: plotBottom - barHeight - VALUE_GAP,
                                 textAlign: "center",
                                 direction: "ltr",
                                 fontFamily: BRAND.fontMono,
                                 fontSize: 14,
                                 fontWeight: 700,
-                                color: accent ? BRAND.accent : BRAND.text,
+                                color: isAccent ? BRAND.accent : BRAND.text,
                                 ...birthStyle(seconds, at + GRAMMAR.wipe),
                             }}
                         >
@@ -155,6 +152,21 @@ export const Chart: React.FC<{
                     </React.Fragment>
                 );
             })}
+            {/* The accent outline is drawn on the bar's own rounded geometry, over the
+                fill, so the highlight and the bar are one shape and not a box on a box. */}
+            {accentTrace ? (
+                <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+                    <GlowTrace
+                        seconds={seconds}
+                        at={plan.at[3 + accent] + GRAMMAR.wipe}
+                        box={accentTrace}
+                        color={BRAND.accent}
+                        outline={BRAND.accent}
+                        width={TRACE_WIDTH}
+                        dotSize={4}
+                    />
+                </svg>
+            ) : null}
         </ComponentFrame>
     );
 };
