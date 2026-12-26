@@ -93,12 +93,53 @@ export const Caption = ({f, start, n0, n1}: any) => {
 
 - الدخول بـ`spring` بإعدادات `damping: 16–18` و`stiffness: 110–120` (المسرح 16/120، الكروت 17/115، الفصل 18/110).
 - كل دخول مصحوب بإزاحة صغيرة (`dy: 12–22`)، تصغير بسيط (`scaleFrom: 0.88–0.92`)، و`opacity` من 0 إلى 1 بتخفيف `easeOutCubic`.
-- استخدم المساعدات الموجودة: `prog` و`progOut` و`loopPhase` و`easeOutCubic` و`MotionLayer` و`enterStyle` و`FlowPath` و`breathe` في `src/brand/scene/Motion.tsx`، و`sceneProgress` في `src/brand/scene/Shared.tsx`. لا تكتب easing يدويًا.
+- استخدم المساعدات الموجودة: `prog` و`progOut` و`loopPhase` و`easeOutCubic` و`MotionLayer` و`enterStyle` و`FlowPath` و`breathe` في `src/brand/scene/Motion.tsx`، و`sceneProgress` في `src/brand/scene/Shared.tsx`، وجرامر الموشن في `src/brand/scene/Grammar.tsx` (شوف §«قواعد الموشن» تحت). لا تكتب easing يدويًا، ولا تكتب توقيت مشهد بنفسك.
 - الـstagger بين عناصر المجموعة الواحدة **0.12–0.14** ثانية.
 - في فيديو إنتر الحركة كلها نوافذ على إطار الآية: `seg(f, a, b)` مع `easeOutCubic` أو `easeInOutCubic`، وكل عنصر ليه نافذة واحدة بتبدأ عند اللحظة اللي الجملة بتقولها. الـspring للعناصر اللي محتاجة ارتداد بس.
 - **فكرة بصرية واحدة في اللحظة:** كل beat له حدث بصري واحد يخدم معناه (إبراز، بطاقة، سهم، تحوّل حالة، كشف)، مع تغيير بصري هادف كل 3–5 ثوانٍ عندما يسمح النص.
 - انتقالات المشاهد: crossfade على شفافية المشهد بمدة **0.28** ثانية (`opacityForRange` في `ChapterNN.tsx`). الفصل يدخل بـ`spring` مع `translateY(12px)` ويخرج بـfade **0.35** ثانية. لا قطع، ولا wipes، ولا zoom على المسرح.
 - الزمن كله من `timings.ts`: `toTimelineSeconds` لبدايات المشاهد و`toSourceTimelineSeconds` داخلها. لا تكتب ثانية يدويًا.
+
+## قواعد الموشن — مستخرجة من Codist
+
+المصدر ثلاثة مشاهد من «Machine Learning Explained in 27 Minutes»: Rules (14.5–19.5 ث)، W·X+B → Activation (827.5–832.5 ث)، ReLU (868.5–873.5 ث)، بإطار كل نص ثانية. الباترنز بأسمائها في صفحة نوشن «موشن سبيك: Codist»، والتنفيذ هنا في `src/brand/scene/Grammar.tsx`. القواعد دي مش اقتراح: المساعدات بترفض الترتيب الغلط.
+
+1. **مفيش عنصر بيتحرك من مكانه.** كل عنصر بيتولد في مكانه النهائي، من نقطة ضوء عند موضع الإدخال. الحركة الوحيدة المسموحة هي نقطة إشارة بتمشي على كونكتور مرسوم بالفعل.
+2. **ترتيب البناء ثابت:** عنوان ← كونتينر ← كونكتور ← ليبل ← fill. العنصر بيتقدّم على اللي جواه، والليبل بييجي بعد الكونتينر بتاعه، والـfill بعد الحاجة اللي بيتملى فيها. الكونتينر والكونكتور بيتكرّروا مع كل وصلة (وصلة ورا وصلة من اليمين للشمال)، لكن ممنوع ليبل يسبق كونتينره أو fill يسبق اللي بيتملى. `buildPlan` بيرمي error وقت الرندر لو الترتيب اتكسر.
+3. **خطوة واحدة كل 0.5 ثانية، وعنصر واحد بيتغيّر في الخطوة.** الرقم في `GRAMMAR.step`، ومفيش مشهد بيكتب خطوته بنفسه.
+4. **القاعدة بتتطبق باللون، مش بالشكل.** لما حالة تتغيّر، العنصر بيتغيّر لونه بمسار بيمشي على نفس مساره (`ColourWipe`)، مش morph لشكله.
+5. **البناء 3–5 ثواني، وبعده ثبات.** الـhold ثانية على الأقل (0.8 كحد أدنى)، وبيتقاس بعد آخر تغيير مش بعد أول واحد. الثبات جزء من المشهد، ومش فراغ بيتشال في المونتاج.
+
+| المساعد | بيعمل إيه |
+|---|---|
+| `GRAMMAR` | أرقام الجرامر: `step` 0.5، `birth` 0.22، `connector` 0.45، `wipe` 0.5، `hold` 1، `minBuild` 3، `maxBuild` 5 |
+| `BUILD_ORDER` | الترتيب الخماسي كـconst، وهو اللي `buildPlan` بيتحقق منه |
+| `buildPlan(start, slots)` | بيحوّل قائمة تغييرات لمواعيد، كل واحدة بعد التانية بـ`step`، وبيرفض الترتيب الغلط. بيرجّع `at[]` و`settleAt` و`minDuration` |
+| `StagedBuild` | نفس الحاجة ككومبوننت، بيمرّر الـplan للـrender prop |
+| `birthStyle(seconds, at)` | ستايل الميلاد: opacity + scale من 0.94 لـ1 + توهج بيخبو. **مفيش translate** |
+| `Born` | غلاف بيلبس `birthStyle` لعنصر على المسرح |
+| `GlowSeed` | نقطة الضوء اللي العنصر بيتولد منها، بتموت خلال `glow` |
+| `DrawConnector` | بيرسم كونكتور على طول مساره باللون المحايد، ورأس السهم بيوصل في الآخر. مفيش packets |
+| `connectorPath` | نفس مسار الكونكتور، عشان الرسم وإعادة التلوين يبقوا على نفس الشكل |
+| `ColourWipe` | بيعيد تلوين مسار من لون للون، من أول المسار لآخره، من غير ما الشكل يتغيّر |
+| `SignalLight` | نقطة إشارة بتمشي مرة واحدة على كونكتور، وبتقف. ممنوع تلف |
+
+**مثال — مشهد كامل بخطواته:**
+
+```tsx
+const plan = buildPlan(0.15, ["title", "container", "connector", "container", "label", "fill"]);
+
+<Title style={birthStyle(seconds, plan.at[0])} />
+<Born seconds={seconds} at={plan.at[1]} style={{position: "absolute", inset: 0}}><SourceCard /></Born>
+<StageSvg><DrawConnector seconds={seconds} at={plan.at[2]} x1={895} y1={385} x2={790} y2={385} curve={-14} /></StageSvg>
+<Born seconds={seconds} at={plan.at[3]} style={{position: "absolute", inset: 0}}><ProcessingCard labelStyle={birthStyle(seconds, plan.at[4])} /></Born>
+<StageSvg><ColourWipe seconds={seconds} at={plan.at[5]} d={connectorPath(895, 385, 790, 385, -14)} from={BRAND.border} to={BRAND.accent} /></StageSvg>
+// المشهد لازم يطول plan.minDuration على الأقل
+```
+
+**المقارنة:** كومبوزيشن `MotionGrammarBefore` و`MotionGrammarAfter` في `src/videos/motion-grammar/` بيرندروا نفس المشهد مرتين: الأول بتوقيت `video-02` القديم (عناصر بتدخل من برة الكادر بـdx/dy)، والتاني بالجرامر. `video-02` و`video-03` نفسهم ما اتلمسوش.
+
+**اللي بيتغيّر في الشغل الجديد:** أي مشهد جديد بيتبني بـ`Grammar.tsx` من أول سطر. المشاهد القديمة اللي اتسلّمت بتفضل زي ما هي؛ اللي بيتحول هو اللي بيتكتب من هنا ورايح، والتحويل بيتم بمقارنة before/after زي الكومبوزيشن دي.
 
 ## العربية وRTL
 

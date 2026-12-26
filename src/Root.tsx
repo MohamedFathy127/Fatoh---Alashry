@@ -5,6 +5,11 @@ import {
   Video as YouTubeInfrastructureVideo,
 } from "./videos/video-02/Video";
 import {
+  DURATION_IN_FRAMES as GRAMMAR_DURATION,
+  FPS as GRAMMAR_FPS,
+  Video as MotionGrammarVideo,
+} from "./videos/motion-grammar/Video";
+import {
   DURATION_IN_FRAMES as VIDEO_03_DURATION,
   FPS as VIDEO_03_FPS,
   Video as VedokDemoVideo,
@@ -20,6 +25,24 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_02_FPS}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="MotionGrammarBefore"
+        component={MotionGrammarVideo}
+        durationInFrames={GRAMMAR_DURATION}
+        fps={GRAMMAR_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ mode: "before" as const }}
+      />
+      <Composition
+        id="MotionGrammarAfter"
+        component={MotionGrammarVideo}
+        durationInFrames={GRAMMAR_DURATION}
+        fps={GRAMMAR_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ mode: "after" as const }}
       />
       <Composition
         id="VedokDemo"
