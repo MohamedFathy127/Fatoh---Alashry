@@ -6,6 +6,11 @@ import { ComponentFrame } from "./Frame";
 
 export type ScatterPoint = { x: number; y: number; label?: string };
 
+/** One point is one shape: its dot, its glow and the label under it all read from here. */
+const POINT_RADIUS = 6;
+/** The point label starts this far below the dot's own edge, so it never crowds it. */
+const LABEL_GAP = 8;
+
 /**
  * ScatterPlot: points on two axes, with an optional trend line. Give it the
  * points and the axis ranges; it scales them, places them and births them one
@@ -129,10 +134,10 @@ export const ScatterPlot: React.FC<{
                         <div
                             style={{
                                 position: "absolute",
-                                left: sx(point.x) - 6,
-                                top: sy(point.y) - 6,
-                                width: 12,
-                                height: 12,
+                                left: sx(point.x) - POINT_RADIUS,
+                                top: sy(point.y) - POINT_RADIUS,
+                                width: POINT_RADIUS * 2,
+                                height: POINT_RADIUS * 2,
                                 borderRadius: "50%",
                                 background: accent ? BRAND.accent : BRAND.text,
                                 boxShadow: accent ? `0 0 18px ${BRAND.accent}88` : "none",
@@ -145,7 +150,7 @@ export const ScatterPlot: React.FC<{
                                     position: "absolute",
                                     left: sx(point.x) - 40,
                                     width: 80,
-                                    top: sy(point.y) + 8,
+                                    top: sy(point.y) + POINT_RADIUS + LABEL_GAP,
                                     textAlign: "center",
                                     color: accent ? BRAND.accent : BRAND.muted,
                                     fontSize: 11,
