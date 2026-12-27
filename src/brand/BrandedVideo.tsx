@@ -8,7 +8,18 @@ export const BrandedVideo: React.FC<{
     caption: string;
     children: ReactNode;
     showTitle?: boolean;
-}> = ({ title, caption, children, showTitle = true }) => (
+    /** Current frame, passed through so the caption can animate its entry. */
+    frame?: number;
+    /** First frame of the current caption, from the video's own timings. */
+    captionEnterFrame?: number;
+}> = ({
+    title,
+    caption,
+    children,
+    showTitle = true,
+    frame,
+    captionEnterFrame,
+}) => (
     <Stage>
         {showTitle ? (
             <div
@@ -26,6 +37,8 @@ export const BrandedVideo: React.FC<{
             </div>
         ) : null}
         {children}
-        <Caption>{caption}</Caption>
+        <Caption frame={frame} enterFrame={captionEnterFrame}>
+            {caption}
+        </Caption>
     </Stage>
 );

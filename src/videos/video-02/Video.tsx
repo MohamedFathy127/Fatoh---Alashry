@@ -20,13 +20,17 @@ export const Video: React.FC = () => {
               ? nextBeatIndex - 1
               : SCRIPT.beats.length - 1;
 
+    const resolvedBeat = SCRIPT.beats[resolvedBeatIndex];
+
     return (
         <>
             <Audio src={staticFile("video-02/voice.mp3")} />
             <BrandedVideo
                 title={SCRIPT.title}
-                caption={SCRIPT.beats[resolvedBeatIndex].caption}
+                caption={resolvedBeat.caption}
                 showTitle={false}
+                frame={frame}
+                captionEnterFrame={Math.round(resolvedBeat.start * FPS)}
             >
                 <ChapterPlaylist />
             </BrandedVideo>
