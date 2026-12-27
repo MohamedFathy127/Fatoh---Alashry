@@ -7,8 +7,7 @@ import { DURATION_IN_FRAMES, FPS, type MotionMode } from "./timings";
 /**
  * A demo composition, not a narrated video: one scene rendered twice so the two
  * motions can be compared. It draws the stage directly instead of going through
- * BrandedVideo, because this clip has no caption and the caption component still
- * draws its box for empty text.
+ * BrandedVideo, because this clip has no narration and therefore no caption.
  */
 export const Video: React.FC<{ mode: MotionMode }> = ({ mode }) => {
   const frame = useCurrentFrame();
