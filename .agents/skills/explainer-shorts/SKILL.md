@@ -1,6 +1,6 @@
 ---
 name: explainer-shorts
-description: Make high-quality Arabic (Egyptian) tech-explainer Shorts (9:16) with Remotion, synced to voiceover, with a self-review and learning loop. Use whenever asked for a short, reel, animation, or explainer video, or to revise one. Scope: reels and Shorts (9:16) only. Not for long-form videos: those have their own rules in the repo's STYLE.md and AGENTS.md.
+description: Make high-quality Arabic (Egyptian) tech-explainer Shorts (9:16) with Remotion, synced to voiceover, with a self-review and learning loop. Use whenever asked for a short, reel, animation, or explainer video, or to revise one. Scope is reels and Shorts (9:16) only; not for long-form videos, which have their own rules in the repo's STYLE.md and AGENTS.md.
 ---
 
 # Explainer Shorts
