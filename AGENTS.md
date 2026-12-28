@@ -1,6 +1,6 @@
 # Vedok — دستور العمل لوكلاء الذكاء الاصطناعي
 
-**Orientation (English):** This repo produces the "Vedok" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production: you analyse the script yourself, generate the narration with the voice Charon, decide every scene and every motion, and deliver the rendered video without asking the owner anything. The only two questions you may ever ask are listed under «الأسئلة المسموح بها». The videos already in the repo are the minimum quality bar, not the ceiling. Read `README.md`, `docs/SCRIPT_TO_TIMING.md`, `docs/VOICE.md`, `LAYOUT.md` and `DEFINITION_OF_DONE.md` before you start.
+**Orientation (English):** This repo produces the "Vedok" explainer videos with Remotion. An AI agent's hand-off here is a script, and its output is a finished MP4. The default mode is autonomous production: you analyse the script yourself, generate the narration with the voice Charon, decide every scene and every motion, and deliver the rendered video without asking the owner anything. The only two questions you may ever ask are listed under «الأسئلة المسموح بها». The videos already in the repo are the minimum quality bar, not the ceiling. Read `README.md`, `docs/SCRIPT_TO_TIMING.md`, `docs/VOICE.md`, `LAYOUT.md` and `DEFINITION_OF_DONE.md` before you start. **Routing:** this file is the long-form 16:9 path. If the hand-off is a vertical reel or Short (9:16), stop here and read `.agents/skills/explainer-shorts/SKILL.md` instead; the table in `README.md` says which path a given video takes.
 
 ## الوضع الافتراضي: إنتاج مستقل من سكريبت فقط
 
@@ -20,6 +20,7 @@
 
 ## قواعد لا تتغير
 
+- **الملف ده للفيديو الطويل 16:9.** الريل والشورت 9:16 مساره مختلف: يُقرأ `.agents/skills/explainer-shorts/SKILL.md` بدل هذا الملف وبدل `STYLE.md`، وقواعد المقاس هنا (1280×720 داخل 1920×1080) للطويل فقط. جدول التوجيه في `README.md` هو اللي بيحدد أنهي مسار.
 - **لا تدّع نجاح اختبار أو render لم تشغّله فعلًا.** اذكر ما شغّلته وما لم تشغّله بصراحة، ولو كان ذلك عيبًا في التسليم.
 - **فكرة بصرية واحدة في اللحظة**، ولكل beat حدث بصري يخدم معناه؛ لا حركة للزينة.
 - **بنية `video-02` ليست قالبًا.** كل سكريبت يفرض بنيته: فكرة بصرية واحدة في كل beat، والـbeats تتجمّع في مشاهد حسب ما يحتاجه النص. الفصول أداة تنظيم للسكريبتات الطويلة فقط، بلا عدد ثابت وبلا حدود منسوخة من فيديو سابق.
